@@ -12,11 +12,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px;box-shadow:0 8px 26px #0001}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}h2{font-size:19px;letter-spacing:-.4px;margin:0}p{line-height:1.5}.muted{color:var(--sub);font-size:13px;margin:6px 0 0}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:20px}.tool{min-width:0;background:#141e25;border:1px solid var(--line);border-radius:12px;padding:8px 3px 9px;display:grid;place-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--sub)}.tool.active{border-color:var(--accent);background:#2c3b32;color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}.piece{display:block;width:60%;height:62%;position:relative;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}.tool .piece{width:34px;height:32px}.piece.tower{background:linear-gradient(90deg,#9bb4c9 0%,#e0e9f0 45%,#8399ad 100%);clip-path:polygon(35% 4%,65% 4%,65% 32%,81% 32%,81% 60%,98% 60%,98% 94%,2% 94%,2% 60%,19% 60%,19% 32%,35% 32%)}.piece.tower:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 27%,#243a4b80 28%,transparent 34%,transparent 56%,#243a4b80 57%,transparent 64%)}.piece.flat{height:40%;background:linear-gradient(140deg,#d9af66,#976b38);border:1px solid #e8c285;border-radius:6px;box-shadow:inset 0 -7px #0002}.piece.flat:after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#745128;left:41%;top:30%}.tool .piece.flat{height:20px;margin:6px 0}.piece.pyramid{clip-path:polygon(50% 2%,98% 95%,2% 95%);background:linear-gradient(90deg,#e1f4a8 50%,#91ad53 50%)}.piece.pyramid:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0002,transparent 55%)}.eraser{display:grid;place-items:center;width:34px;height:32px;font-size:25px;font-weight:300;color:#8296a3}
 .board-area{max-width:430px;margin:auto}.columns{display:grid;grid-template-columns:repeat(4,1fr);margin-left:24px;padding-bottom:7px;gap:6px;text-align:center;font-size:11px;color:var(--sub);font-weight:800;letter-spacing:1px}.boardrow{display:flex;gap:6px}.rowlabels{display:grid;width:18px;grid-template-rows:repeat(4,1fr);gap:6px;align-items:center;text-align:center;color:var(--sub);font-size:11px;font-weight:800}.board{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;aspect-ratio:1;position:relative}.cell{position:relative;border:1px solid #465763;border-radius:9px;aspect-ratio:1;display:grid;place-items:center;padding:0;background:#27343f;transition:background .15s,border .15s;min-width:0;overflow:hidden}.cell:nth-child(8n+2),.cell:nth-child(8n+4),.cell:nth-child(8n+5),.cell:nth-child(8n+7){background:#222e38}.cell:hover:not(:disabled){border-color:var(--blue)}.cell.empty::before{content:"";width:3px;height:3px;border-radius:50%;background:#50616e}.cell:disabled{opacity:1}.cell.source{background:#465332;border:2px solid var(--accent);box-shadow:0 0 0 2px #d9f36233}.cell.target{border:2px dashed var(--accent);background:#36443a}.cell.removed{animation:drop .48s ease both}@keyframes drop{from{box-shadow:inset 0 0 0 3px #f6cb73;background:#624c2e}to{box-shadow:none}}.move-arrow{display:flex;align-items:center;position:absolute;z-index:5;height:4px;transform-origin:0 50%;background:var(--accent);box-shadow:0 0 8px #111;border-radius:5px;pointer-events:none}.move-arrow:after{content:"";position:absolute;right:-1px;border:7px solid transparent;border-left:11px solid var(--accent);border-right:0}
 .board-caption{display:flex;justify-content:space-between;gap:8px;color:var(--sub);font-size:12px;margin:12px 0 17px}.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}.secondary,.primary,.nav{border:1px solid var(--line);border-radius:11px;background:#23313b;color:var(--ink);min-height:43px;padding:10px 12px;font-size:13px;font-weight:700}.secondary:hover,.nav:hover:not(:disabled){background:#30414d}.primary{background:var(--accent);color:#182013;border-color:var(--accent);width:100%;font-size:15px;min-height:49px}.primary:hover{background:#e8ff99}.primary:active,.secondary:active{transform:translateY(1px)}.status{font-size:13px;line-height:1.5;margin:12px 0 0;color:var(--sub)}.status.error{color:#ffb5a5}.solve-panel{min-height:385px}.empty-state{min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub);padding:22px 10px}.empty-state .symbol{border:1px dashed #647787;background:#23313b;color:var(--blue);border-radius:22px;width:62px;height:62px;display:grid;place-items:center;font-size:31px;margin-bottom:14px}.empty-state h3{color:var(--ink);font-size:17px;margin:0 0 6px}.empty-state p{font-size:13px;max-width:260px;margin:0}.rules{border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:13px}.rules summary{font-weight:700;color:var(--ink);cursor:pointer}.rules ul{padding-left:19px;line-height:1.65;margin-bottom:0}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{display:inline-flex;font-size:11px;font-weight:750;padding:6px 10px;border-radius:80px;color:var(--accent);background:#344532;white-space:nowrap}.progress{height:5px;background:#2c3c47;border-radius:20px;overflow:hidden;margin-bottom:18px}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.instruction{background:#222f39;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:10px;display:flex;align-items:center;gap:14px}.instruction .dir{width:52px;height:52px;display:grid;place-items:center;background:var(--accent);color:#162111;font-size:34px;border-radius:12px;flex-shrink:0}.instruction .small{color:var(--sub);font-size:12px;margin-bottom:3px}.instruction strong{font-size:20px;letter-spacing:-.5px}.instruction p{margin:3px 0 0;font-size:12px;color:var(--sub)}.navigation{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;margin-bottom:13px}.navigation .primary{min-height:42px;font-size:13px}.player-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.moves{max-height:300px;overflow:auto;display:grid;gap:5px;overscroll-behavior:contain}.move{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#1a252d;border:1px solid transparent;border-radius:9px;padding:8px 9px;font-size:13px;color:var(--sub)}.move.current{border-color:#697a45;background:#2d3b31;color:var(--ink)}.move.done{opacity:.7}.move .number{width:24px;flex-shrink:0;font-size:11px;text-align:center;color:var(--sub)}.move .direction{margin-left:auto;font-size:16px;font-weight:750}.move b{color:var(--ink);font-weight:700}.hidden{display:none!important}.spinner{width:32px;height:32px;border:3px solid #42535d;border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}@keyframes spin{to{transform:rotate(360deg)}}footer{color:#8b9ca8;font-size:11px;text-align:center;margin:20px 0 0;line-height:1.5}footer a{color:var(--sub)}@media(max-width:720px){main{padding:18px 12px max(22px,env(safe-area-inset-bottom))}header{margin-bottom:18px}.offline{display:none!important}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:15px;border-radius:17px}.palette{margin-bottom:15px}.board-area{max-width:380px}.solve-panel{min-height:0}.empty-state{min-height:180px;padding:20px 5px}.moves{max-height:250px}.toolbar .secondary{font-size:12px;padding:9px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#141e25;margin-bottom:18px}.app-tabs button{border:1px solid transparent;background:transparent;color:var(--sub);border-radius:9px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750;font-size:14px;padding:8px 5px}.app-tabs button.selected{background:#2c3b32;color:var(--accent);border-color:#617044}.tab-icon{font-size:20px}#tabCount{font-size:11px;background:#34444f;color:var(--ink);border-radius:6px;padding:3px 6px}.bunker-top{margin-bottom:18px}.quick-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick-guide div{display:flex;align-items:flex-start;gap:10px;background:#23313b;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:14px;font-weight:700}.quick-guide b{display:grid;place-items:center;flex-shrink:0;width:25px;height:25px;border:1px solid #6d8248;border-radius:8px;color:var(--accent);font-size:13px}.quick-guide small{display:block;color:var(--sub);font-weight:400;font-size:12px;line-height:1.45;margin-top:3px}.bunker-note{margin-top:12px}.date-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:22px}.date-btn{background:#141e25;border:1px solid var(--line);border-radius:12px;min-height:78px;text-align:left;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px}.date-btn.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#2c3b32}.date-btn small{display:block;color:var(--sub);font-size:10px;text-transform:uppercase;letter-spacing:1px}.date-btn strong{font-size:24px;line-height:1.15}.date-btn .recorded{color:var(--accent);font-size:20px;font-weight:750}.date-btn .missing{color:var(--sub);font-size:17px}.clue-head{display:flex;justify-content:space-between;align-items:center;gap:4px}.clue-head h2{font-size:17px}.clue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.clue-btn{background:#222f39;border:1px solid var(--line);min-height:84px;border-radius:12px;padding:10px;text-align:left;display:flex;align-items:flex-start;gap:9px}.clue-btn.active{border-color:var(--accent);background:#2c3b32}.clue-icon{font-size:22px;display:grid;place-items:center;flex-shrink:0;width:30px;height:31px;color:var(--blue)}.clue-btn b{display:block;font-size:13px;line-height:1.25;color:var(--ink)}.clue-btn small{display:block;font-size:11px;color:var(--sub);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.clue-btn .reference{color:var(--accent)}.code-strip{display:grid;grid-template-columns:repeat(6,1fr) 24px;gap:5px;margin:0 0 12px}.code-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.code-item strong,.code-hash{display:grid;place-items:center;width:100%;height:48px;border-radius:9px;background:#131d25;border:1px solid var(--line);font-size:23px;font-variant-numeric:tabular-nums}.code-item.found strong{background:#303e2d;border-color:#536942;color:var(--accent)}.code-item small{font-size:10px;color:var(--sub);white-space:nowrap}.code-hash{font-size:18px;color:var(--sub);margin-top:0}.bunker-divider{height:1px;background:var(--line);margin:18px 0}.converter h3{margin:0 0 6px;font-size:19px;letter-spacing:-.3px}.converter p{font-size:13px;margin:6px 0;color:var(--sub)}.converter .guide-label{font-size:12px;color:var(--accent);margin-bottom:7px;letter-spacing:.5px}.converter .input-zone{margin:12px 0}.bunker-input{display:block;width:100%;min-height:45px;padding:10px 12px;background:#141e25;border:1px solid #52636f;color:var(--ink);font:inherit;font-size:16px;border-radius:10px}.bunker-input:focus{outline:2px solid var(--blue);outline-offset:1px}.converter label,.baseline label{display:block;font-size:12px;font-weight:700;margin:0 0 6px;color:var(--sub)}.value-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.value-grid.hour-grid{grid-template-columns:repeat(4,1fr)}.value-btn{border:1px solid #52636f;background:#222f39;border-radius:9px;min-height:43px;padding:5px;color:var(--ink);font-size:17px;font-weight:700}.value-btn.active{background:var(--accent);border-color:var(--accent);color:#182013}.value-btn small{display:block;font-size:9px;color:inherit;font-weight:500}.formula-result{background:#141e25;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:12px;padding:11px;margin:12px 0}.formula-result strong{display:grid;place-items:center;flex-shrink:0;width:54px;height:54px;font-size:31px;color:var(--accent);background:#293a2b;border-radius:10px}.formula-result .invalid{color:var(--sub);background:#23313b}.formula-result p{margin:0;line-height:1.35}.formula-result .error-text{color:#ffb5a5}.converter-action{display:grid;grid-template-columns:1fr auto;gap:7px}.morse-display{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}.morse-display span{height:44px;background:#131d25;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:24px;color:var(--accent);font-weight:750}.morse-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.tape-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}.baseline{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.baseline summary,.source-details summary{cursor:pointer;font-weight:750;font-size:13px}.baseline-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin:16px 0 8px}.baseline .bunker-input{min-height:39px;font-size:14px;padding:7px 9px}.saved-clues{display:grid;gap:6px;margin-top:13px}.saved-clue{display:flex;align-items:center;text-align:left;gap:9px;background:#1a252d;border:1px solid var(--line);border-radius:10px;min-height:43px;padding:7px 10px;color:var(--sub);font-size:12px;width:100%;overflow:hidden}.saved-clue strong{white-space:nowrap;color:var(--ink);font-size:13px}.saved-clue span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-clue b{color:var(--accent);font-size:18px}.source-details{margin-top:18px;padding:14px 18px}.source-details a{color:var(--blue)}.quick-preset{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.quick-preset button{flex:1}.bunker-layout{grid-template-columns:1.01fr .99fr}@media(max-width:720px){.app-tabs{margin-bottom:12px}.app-tabs button{font-size:12px;gap:5px}.tab-icon{font-size:17px}.bunker-top{margin-bottom:12px}.quick-guide{grid-template-columns:1fr;gap:6px}.quick-guide div{padding:10px;align-items:center}.quick-guide small{display:inline;margin-left:4px}.bunker-layout{grid-template-columns:1fr}.clue-btn{min-height:74px;padding:8px;gap:6px}.clue-icon{width:24px}.date-grid{grid-template-columns:repeat(3,1fr)}.source-details{margin-top:12px}.code-item strong,.code-hash{height:44px}.converter-action{grid-template-columns:1fr auto}}
 </style>
 </head>
 <body><main>
 <header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><p class="eyebrow">Assistant de puzzle GTA VI</p><h1>Tenebrae Lux <span style="color:var(--sub);font-weight:400">· Solveur</span></h1></div></div><span class="offline"><i class="dot"></i> 100 % hors ligne</span></header>
-<div class="layout">
+<nav class="app-tabs" role="tablist" aria-label="Énigmes">
+<button id="tabBoards" role="tab" aria-selected="true" aria-controls="boardsView" class="selected"><span class="tab-icon">▦</span> Plateaux 4×4</button>
+<button id="tabBunker" role="tab" aria-selected="false" aria-controls="bunkerView"><span class="tab-icon">☎</span> Bunker · téléphone <span id="tabCount">0/6</span></button>
+</nav>
+<div class="layout" id="boardsView" role="tabpanel" aria-labelledby="tabBoards">
 <section class="panel" aria-labelledby="boardtitle">
 <div class="panel-head"><div><h2 id="boardtitle">Ton plateau</h2><p class="muted" id="boardhelp">Choisis une pièce, puis touche les cases.</p></div><span class="pill" id="mode">Édition</span></div>
 <div class="palette" id="palette" aria-label="Choisir le type de pièce">
@@ -47,6 +52,36 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 <details class="rules"><summary>Comment fonctionne le solveur ?</summary><ul><li>Les tours et pyramides glissent jusqu’au bord ou juste avant une autre pièce.</li><li>Les plats restent fixes. Une pyramide qui s’arrête à côté d’un plat l’élimine.</li><li>Une tour et une pyramide adjacentes s’éliminent mutuellement lors de l’arrêt d’une des deux.</li><li>Seules les quatre directions orthogonales comptent, pas les diagonales.</li><li>Le calcul explore les états par nombre de coups. Au-delà de la limite de sécurité, il signale qu’il n’a pas pu conclure.</li></ul></details>
 </section>
 </div>
+<section id="bunkerView" class="hidden" role="tabpanel" aria-labelledby="tabBunker">
+  <div class="bunker-top panel">
+    <div class="panel-head"><div><p class="eyebrow">Énigme 02</p><h2>Les pièces qui se répètent</h2><p class="muted">Trouve ce qui change, un chiffre à la fois.</p></div><span class="pill" id="bunkerProgress">0 / 6</span></div>
+    <div class="quick-guide"><div><b>1</b><span>Lis le calendrier.<small>Premier jour non barré après le 6 octobre.</small></span></div><div><b>2</b><span>Repère le changement.<small>Un seul détail différent par date.</small></span></div><div><b>3</b><span>Entre l'indice ici.<small>Le chiffre est calculé automatiquement.</small></span></div></div>
+    <p class="muted bunker-note">Passe la porte près du téléphone et remonte les escaliers pour découvrir les autres dates. Tu peux revenir dans les pièces déjà visitées.</p>
+  </div>
+  <div class="layout bunker-layout">
+    <section class="panel" aria-labelledby="dateTitle">
+      <div class="panel-head"><div><h2 id="dateTitle">Quelle date vois-tu ?</h2><p class="muted">Sélectionne le jour affiché sur ton calendrier.</p></div></div>
+      <div id="dateGrid" class="date-grid"></div>
+      <div class="clue-head"><h2>Qu'est-ce qui a changé ?</h2><span class="pill" id="selectedDate">11 octobre</span></div>
+      <p class="muted" style="margin-bottom:13px">Inspecte ces dix éléments. Touche celui qui diffère de la version de départ.</p>
+      <div id="clueGrid" class="clue-grid"></div>
+      <details class="baseline" id="baselineDetails"><summary>Je ne vois pas ce qui change · mes repères</summary><p class="muted">Note les valeurs de ta salle normale, ou celles qui se répètent dans la majorité des visites. Les valeurs initiales peuvent varier d'une partie à l'autre.</p><div id="baselineFields" class="baseline-fields"></div><p class="muted">Ces repères sont affichés sous les indices. Ils ne sont jamais transformés automatiquement en code.</p></details>
+    </section>
+    <section class="panel" aria-labelledby="bunkerCodeTitle">
+      <div class="panel-head"><div><h2 id="bunkerCodeTitle">Ton code du téléphone</h2><p class="muted">Ordre chronologique, quelle que soit ta visite.</p></div></div>
+      <div class="code-strip" id="codeStrip" aria-live="polite"></div>
+      <button class="primary" id="copyBunker" disabled>Copier le code →</button>
+      <p class="muted" id="codeHelp" role="status">Trouve les six chiffres pour obtenir le code complet.</p>
+      <div class="bunker-divider"></div>
+      <div class="converter" id="converter"><div class="empty-state"><div class="symbol" aria-hidden="true">?</div><h3>Choisis un indice</h3><p>Le convertisseur te dira quel chiffre noter.</p></div></div>
+      <div id="savedClues" class="saved-clues"></div>
+      <div class="bunker-divider"></div>
+      <button class="secondary" id="resetBunker" style="width:100%">Réinitialiser le carnet du bunker</button>
+      <p class="muted" id="bunkerSaveStatus" role="status">Carnet enregistré sur ton appareil.</p>
+    </section>
+  </div>
+  <details class="panel source-details"><summary>Règles et sources du carnet</summary><p class="muted">Le code est propre à chaque partie. L'assistant utilise tes observations réelles ; il ne devine pas une anomalie que tu n'as pas saisie. Pour les combinaisons inhabituelles, vérifie les indices dans le jeu.</p><p class="muted"><a href="https://www.pushsquare.com/guides/gta-6-tenebrae-lux-walkthrough-and-puzzle-solutions" target="_blank" rel="noopener">Push Square</a> · <a href="https://www.gtaboom.com/gta-6-tenebrae-lux-guide-every-puzzle-solution-all-11-notes-and-the-secret-ending-7d73" target="_blank" rel="noopener">GTA BOOM</a> · <a href="https://gta.guide/gta-6/guides/tenebrae-lux-phone-puzzle" target="_blank" rel="noopener">GTA Guide</a></p></details>
+</section>
 <footer>Outil compagnon indépendant, non officiel. Aucun compte, aucune connexion requise. <a href="https://tenebraelux.org/sliding-puzzles/" target="_blank" rel="noopener noreferrer">Règles de référence</a>.</footer>
 </main>
 <script>
@@ -191,5 +226,224 @@ $("restart").onclick=()=>{stopAuto();go(0)};
 $("autoplay").onclick=()=>{if(auto){stopAuto();return}if(step<path.length){$("autoplay").textContent="Ⅱ Pause";auto=setInterval(()=>go(step+1),1400)}};
 window.addEventListener("pagehide",()=>{stopSearch();stopAuto()});
 choose(selected);draw();save();
+</script>
+<script>
+"use strict";
+(() => {
+const dates=[11,14,20,23,27,30];
+const STORAGE="tenebrae-bunker-notes-v1";
+const clues=[
+{id:"greek",icon:"α",name:"Lettre grecque",place:"Texte à l'entrée",hint:"Observe immédiatement le texte qui apparaît en arrivant. La dernière lettre grecque peut changer.",ref:"Ex. α, β, γ"},
+{id:"record",icon:"◉",name:"Prix du disque",place:"Pochette du vinyle",hint:"Regarde le nouveau prix imprimé sur la pochette. Saisis le montant en centimes, pas en euros.",ref:"Prix en centimes"},
+{id:"morse",icon:"·−",name:"Lampe qui clignote",place:"Lampe du bureau",hint:"Observe un cycle de cinq éclairs après la pause. Sélectionne court ou long pour chaque éclair, dans l'ordre.",ref:"Éteinte / fixe / autre"},
+{id:"clock",icon:"◷",name:"Horloge",place:"Horloge murale",hint:"Saisis l'heure entière indiquée par la petite aiguille. Le chiffre vient de l'angle horaire, dans le sens des aiguilles, jusqu'à la grande aiguille à 12.",ref:"Heure de départ"},
+{id:"rings",icon:"☎",name:"Téléphone",place:"Sonneries à l'entrée",hint:"Compte les sonneries à partir de ton arrivée. N'interromps pas la séquence en répondant.",ref:"Nombre de sonneries"},
+{id:"photo",icon:"▧",name:"Photo encadrée",place:"Cadre, parfois tombé",hint:"Compte toutes les personnes visibles sur la photographie, même celles à l'arrière-plan.",ref:"Nombre de personnes"},
+{id:"protocol",icon:"▤",name:"Document",place:"Feuille sur le bureau",hint:"Regarde le numéro du protocole en haut du document. Il peut apparaître à la place du texte masqué.",ref:"Masqué ou numéro"},
+{id:"music",icon:"♫",name:"Musique ralentie",place:"Tourne-disque",hint:"Si le morceau devient plus lent et plus grave, le disque tourne à 33 tours/minute. Le chiffre correspondant est 6.",ref:"Vitesse / son normal"},
+{id:"tape",icon:"▰",name:"Cassette audio",place:"Magnétophone",hint:"Écoute la date annoncée. Compare-la au 11 octobre 1926, date normale documentée. Garde seulement les nouveaux chiffres.",ref:"Date entendue"},
+{id:"roman",icon:"Ⅻ",name:"Tableau à colonnes",place:"Tableau mural",hint:"Lis le nombre romain représenté par les colonnes. Une fois converti en nombre, additionne ses chiffres jusqu'à n'en garder qu'un.",ref:"Nombre romain"},
+{id:"direct",icon:"#",name:"Chiffre déjà connu",place:"Saisie manuelle",hint:"Si tu as déjà trouvé le chiffre avec les indices du jeu, saisis-le ici.",ref:""}
+];
+const morse={".----":1,"..---":2,"...--":3,"....-":4,".....":5,"-....":6,"--...":7,"---..":8,"----.":9,"-----":0};
+const sumDigits=v=>String(v).split("").reduce((s,c)=>s+Number(c),0);
+function reduceDigits(v){let n=Number(v);while(n>=10)n=sumDigits(n);return n}
+function explainReduction(v){let n=String(v),out=[n];while(n.length>1){let terms=n.split("").map(Number),total=terms.reduce((s,x)=>s+x,0);out.push(terms.join(" + ")+" = "+total);n=String(total)}return out.join(" → ")}
+function romanValue(raw){
+ const s=String(raw).trim().toUpperCase();
+ if(!s||!/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s))return null;
+ const n={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let total=0;
+ for(let i=0;i<s.length;i++)total+=(n[s[i]]<n[s[i+1]]?-1:1)*n[s[i]];
+ return total;
+}
+const fail=message=>({ok:false,detail:message});
+const good=(digit,detail)=>({ok:true,digit,detail});
+function getDigit(type,values={}){
+ const v=String(values.value??"").trim();
+ if(type==="greek"){const letters={alpha:1,beta:2,gamma:3,delta:4,epsilon:5,"α":1,"β":2,"γ":3,"δ":4,"ε":5};return Object.hasOwn(letters,v)?good(letters[v],v+" : position "+letters[v]+" dans l'alphabet grec."):fail("Choisis la lettre grecque observée.")}
+ if(type==="clock"){const h=Number(v);if(!/^\d+$/.test(v)||h<1||h>12)return fail("Choisis l'heure indiquée par la petite aiguille.");const angle=(360-h*30)%360;return good(reduceDigits(angle),angle+"° · "+explainReduction(angle));}
+ if(type==="morse"){if(v.length!==5)return fail("Entre les cinq éclairs (court ou long) après la pause.");return Object.hasOwn(morse,v)?good(morse[v],v.replace(/\./g,"·").replace(/-/g,"−")+" correspond au chiffre "+morse[v]+"."):fail("Séquence non reconnue. Recompte les éclairs à partir de la pause.");}
+ if(type==="roman"){const n=romanValue(v);return n===null?fail("Saisis un nombre romain valide, ex. VIII ou XIII."):good(reduceDigits(n),v.toUpperCase()+" → "+explainReduction(n));}
+ if(type==="music")return v==="33"?good(6,"33 tr/min → 3 + 3 = 6."):fail("Confirme que la musique est ralentie.");
+ if(type==="tape"){
+  const day=String(values.day??"").trim(),year=String(values.year??"").trim();
+  if(!/^\d{1,2}$/.test(day)||Number(day)<1||Number(day)>31||!/^\d{4}$/.test(year))return fail("Saisis le jour (1–31) et l'année (4 chiffres) annoncés.");
+  const d=day.padStart(2,"0"),normal="111926",observed=d+year;
+  const diff=[...observed].filter((c,i)=>c!==normal[i]).join("");
+  if(!diff)return fail("Cette date est la référence normale. Cherche un autre changement.");
+  if(d!=="11"&&year!=="1926")return fail("Le jour ET l'année diffèrent. Vérifie la date : cette combinaison n'est pas documentée.");
+  return good(reduceDigits(sumDigits(diff)), "Chiffre"+(diff.length>1?"s":"")+" modifié"+(diff.length>1?"s":"")+" : "+diff.split("").join(" + ")+" → "+reduceDigits(sumDigits(diff))+".");
+ }
+ if(type==="record"||type==="protocol"){
+  if(!/^\d{1,8}$/.test(v))return fail(type==="record"?"Saisis le prix en centimes, chiffres uniquement.":"Saisis le numéro visible, chiffres uniquement.");
+  return good(reduceDigits(Number(v)),explainReduction(Number(v)));
+ }
+ if(["rings","photo","direct"].includes(type)){
+  if(!/^\d$/.test(v))return fail("Saisis un chiffre de 0 à 9.");
+  if(type!=="direct"&&v==="0")return fail("Il doit y avoir au moins une "+(type==="rings"?"sonnerie.":"personne."));
+  return good(Number(v),type==="direct"?"Chiffre saisi manuellement.":v+(type==="rings"?" sonnerie":" personne")+(v==="1"?"":"s")+" → "+v+".");
+ }
+ return fail("Choisis un indice.");
+}
+// Local data is treated as observations only; never inject free text as HTML.
+let notebook={entries:{},baseline:{},activeDate:11},activeType=null,draft={},localOk=true,renderedResult=null;
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE));
+ if(saved&&typeof saved==="object"){
+  if(dates.includes(saved.activeDate))notebook.activeDate=saved.activeDate;
+  for(const meta of clues){
+   const ref=saved.baseline?.[meta.id];if(typeof ref==="string")notebook.baseline[meta.id]=ref.slice(0,100);
+  }
+  for(const day of dates){const item=saved.entries?.[day];if(item&&clues.some(c=>c.id===item.type)&&item.values&&typeof item.values==="object"){
+    const values={};for(const k of ["value","day","year"])if(typeof item.values[k]==="string")values[k]=item.values[k].slice(0,16);
+    const result=getDigit(item.type,values);if(result.ok)notebook.entries[day]={type:item.type,values,digit:result.digit,detail:result.detail};
+  }}
+ }
+}catch{}
+const byId=id=>document.getElementById(id);
+function persist(){
+ try{localStorage.setItem(STORAGE,JSON.stringify(notebook));localOk=true}
+ catch{localOk=false}
+ byId("bunkerSaveStatus").textContent=localOk?"Carnet enregistré sur ton appareil.":"Enregistrement local indisponible sur ce navigateur.";
+}
+function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function makeButton(cls,text,click){const b=make("button",cls,text);b.type="button";b.addEventListener("click",click);return b}
+function activeMeta(){return clues.find(c=>c.id===activeType)}
+function goDate(day,scroll=false){
+ notebook.activeDate=day;const entry=notebook.entries[day];activeType=entry?.type??null;draft=entry?{...entry.values}:{};
+ persist();renderAll();if(scroll)byId("dateTitle").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderDates(){
+ const grid=byId("dateGrid");grid.replaceChildren();
+ for(const day of dates){
+  const found=notebook.entries[day],b=makeButton("date-btn"+(day===notebook.activeDate?" active":""),"",()=>goDate(day));
+  b.setAttribute("aria-pressed",String(day===notebook.activeDate));
+  const l=make("div");l.append(make("small","","Oct."),make("strong","",String(day)));
+  b.append(l,make("span",found?"recorded":"missing",found?String(found.digit):"—"));
+  b.setAttribute("aria-label",day+" octobre, "+(found?"chiffre "+found.digit:"à trouver"));grid.append(b);
+ }
+ byId("selectedDate").textContent=notebook.activeDate+" octobre";
+}
+function renderClues(){
+ const grid=byId("clueGrid");grid.replaceChildren();
+ for(const meta of clues){
+  const b=makeButton("clue-btn"+(meta.id===activeType?" active":""),"",()=>selectClue(meta.id));
+  b.setAttribute("aria-pressed",String(meta.id===activeType));
+  const cover=make("span","clue-icon",meta.icon),t=make("div");t.append(make("b","",meta.name),make("small","",meta.place));
+  if(notebook.baseline[meta.id])t.append(make("small","reference","Repère : "+notebook.baseline[meta.id]));b.append(cover,t);grid.append(b);
+ }
+}
+function selectClue(type){
+ const same=activeType===type;
+ if(!same){const saved=notebook.entries[notebook.activeDate];draft=saved?.type===type?{...saved.values}:type==="tape"?{day:"11",year:"1926"}:{};activeType=type;}
+ renderClues();renderConverter();
+ if(window.matchMedia("(max-width:720px)").matches)byId("converter").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderBaseline(){
+ const box=byId("baselineFields");box.replaceChildren();
+ for(const meta of clues.filter(c=>c.id!=="direct")){
+  const wrapper=make("div"),name=make("label","",meta.name),field=make("input","bunker-input");
+  field.id="ref-"+meta.id;name.htmlFor=field.id;field.placeholder=meta.ref;field.maxLength=100;field.value=notebook.baseline[meta.id]??"";
+  field.addEventListener("input",()=>{notebook.baseline[meta.id]=field.value;persist();renderClues()});
+  wrapper.append(name,field);box.append(wrapper);
+ }
+}
+function updatePreview(){
+ const result=getDigit(activeType,draft);renderedResult=result;
+ byId("previewDigit").textContent=result.ok?String(result.digit):"—";
+ byId("previewDigit").classList.toggle("invalid",!result.ok);
+ byId("previewDetail").textContent=result.detail;
+ byId("previewDetail").classList.toggle("error-text",!result.ok&&Object.keys(draft).length>0);
+ byId("saveBunkerDigit").disabled=!result.ok;
+}
+function field(key,label,placeholder,mode="numeric",max=8){
+ const wrap=make("div"),l=make("label","",label),i=make("input","bunker-input");
+ i.id="bunkerInput-"+key;l.htmlFor=i.id;i.value=draft[key]??"";i.placeholder=placeholder;i.type="text";i.inputMode=mode;i.maxLength=max;
+ i.addEventListener("input",()=>{draft[key]=i.value;updatePreview()});wrap.append(l,i);return wrap;
+}
+function options(zone,opts,extra=""){
+ const grid=make("div","value-grid "+extra);
+ for(const [value,title,subtitle] of opts){const v=String(value),b=makeButton("value-btn"+(draft.value===v?" active":""),"",()=>{draft.value=v;renderConverter()});b.append(make("span","",title));if(subtitle)b.append(make("small","",subtitle));b.setAttribute("aria-pressed",String(draft.value===v));grid.append(b)}zone.append(grid);
+}
+function renderConverter(){
+ const box=byId("converter");box.replaceChildren();
+ const meta=activeMeta(),day=notebook.activeDate;
+ if(!meta){const empty=make("div","empty-state");empty.append(make("div","symbol","?"),make("h3","","Choisis un indice"),make("p","","Le convertisseur te dira quel chiffre noter."));box.append(empty);return}
+ box.append(make("div","guide-label",day+" OCTOBRE"),make("h3","",meta.icon+" "+meta.name),make("p","",meta.hint));
+ if(notebook.baseline[meta.id])box.append(make("p","","Ton repère normal : "+notebook.baseline[meta.id]));
+ const zone=make("div","input-zone");box.append(zone);
+ switch(activeType){
+  case "greek":options(zone,[["α","α","Alpha"],["β","β","Bêta"],["γ","γ","Gamma"],["δ","δ","Delta"],["ε","ε","Epsilon"]]);break;
+  case "clock":options(zone,Array.from({length:12},(_,i)=>[i+1,(i+1)+" h"]),"hour-grid");break;
+  case "music":options(zone,[["33","33","tr/min : ralenti"]]);break;
+  case "morse":{
+   const signal=String(draft.value??"");const line=make("div","morse-display");
+   for(let i=0;i<5;i++)line.append(make("span","",signal[i]==="."?"·":signal[i]==="-"?"−":"_"));zone.append(line);
+   const actions=make("div","morse-controls");
+   for(const [value,title] of [[".","· Court"],["-","− Long"]]){const b=makeButton("secondary",title,()=>{draft.value=(draft.value??"")+value;renderConverter()});b.disabled=signal.length>=5;actions.append(b)}
+   const undo=makeButton("secondary","↶",()=>{draft.value=signal.slice(0,-1);renderConverter()});undo.disabled=!signal.length;undo.setAttribute("aria-label","Supprimer le dernier éclair");actions.append(undo);zone.append(actions,makeButton("secondary","Effacer le signal",()=>{draft.value="";renderConverter()}));zone.lastElementChild.style.marginTop="7px";
+   break;
+  }
+  case "tape":{
+   const row=make("div","tape-grid");row.append(field("day","Jour d'octobre","11","numeric",2),field("year","Année annoncée","1926","numeric",4));zone.append(row);break;
+  }
+  case "record":{
+   zone.append(field("value","Prix observé en centimes","Ex. 85","numeric",8));
+   const presets=make("div","quick-preset");
+   for(const v of ["50","85"])presets.append(makeButton("secondary",v+" ¢",()=>{draft.value=v;renderConverter()}));zone.append(presets);break;
+  }
+  case "protocol":zone.append(field("value","Numéro du dossier","Ex. 42","numeric",8));break;
+  case "roman":{
+   zone.append(field("value","Nombre romain","Ex. XIII","text",15));const presets=make("div","quick-preset");
+   for(const v of ["VIII","XIII"])presets.append(makeButton("secondary",v,()=>{draft.value=v;renderConverter()}));zone.append(presets);break;
+  }
+  case "rings":zone.append(field("value","Nombre de sonneries","Ex. 3","numeric",1));break;
+  case "photo":zone.append(field("value","Nombre de personnes","Ex. 4","numeric",1));break;
+  case "direct":options(zone,Array.from({length:10},(_,i)=>[i,String(i)]));break;
+ }
+ const resultBox=make("div","formula-result"),digit=make("strong","invalid","—"),detail=make("p","","");digit.id="previewDigit";detail.id="previewDetail";resultBox.setAttribute("aria-live","polite");resultBox.append(digit,detail);box.append(resultBox);
+ const action=make("div","converter-action"),save=makeButton("primary","Enregistrer ce chiffre",saveDigit);save.id="saveBunkerDigit";action.append(save);
+ const remove=makeButton("secondary","Effacer",()=>{delete notebook.entries[notebook.activeDate];activeType=null;draft={};persist();renderAll()});remove.disabled=!notebook.entries[day];action.append(remove);box.append(action);updatePreview();
+}
+function saveDigit(){
+ const result=getDigit(activeType,draft);if(!result.ok)return;
+ notebook.entries[notebook.activeDate]={type:activeType,values:{...draft},digit:result.digit,detail:result.detail};
+ persist();renderAll();
+ const left=dates.filter(d=>!notebook.entries[d]);byId("bunkerSaveStatus").textContent=localOk?"Chiffre "+result.digit+" enregistré pour le "+notebook.activeDate+" octobre.": "Chiffre enregistré pour cette session uniquement.";
+ if(window.matchMedia("(max-width:720px)").matches){byId(left.length?"dateTitle":"bunkerCodeTitle").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function codeNow(){return dates.every(d=>notebook.entries[d])?dates.map(d=>notebook.entries[d].digit).join("")+"#":null}
+function renderCode(){
+ const strip=byId("codeStrip");strip.replaceChildren();let done=0;
+ for(const d of dates){const entry=notebook.entries[d];if(entry)done++;const col=make("div","code-item"+(entry?" found":""));col.append(make("strong","",entry?String(entry.digit):"—"),make("small","",d+"/10"));strip.append(col)}strip.append(make("span","code-hash","#"));
+ byId("bunkerProgress").textContent=done+" / 6";byId("tabCount").textContent=done+"/6";byId("copyBunker").disabled=done!==6;
+ byId("codeHelp").textContent=done===6?"Compose "+codeNow()+" sur le téléphone dans le jeu.":done+" sur 6 chiffres trouvés. Il manque "+(6-done)+" date"+(6-done===1?"":"s")+".";
+ const saved=byId("savedClues");saved.replaceChildren();
+ for(const day of dates){const entry=notebook.entries[day];if(!entry)continue;const meta=clues.find(c=>c.id===entry.type),b=makeButton("saved-clue","",()=>{goDate(day);byId("converter").scrollIntoView({behavior:"smooth",block:"start"})});b.append(make("strong","",day+" oct."),make("span","",meta.name),make("b","",String(entry.digit)));b.title=entry.detail;saved.append(b)}
+}
+function renderAll(){renderDates();renderClues();renderConverter();renderCode()}
+byId("copyBunker").addEventListener("click",async()=>{
+ const code=codeNow();if(!code)return;
+ try{await navigator.clipboard.writeText(code);byId("codeHelp").textContent="Code copié : "+code;}
+ catch{
+  const area=make("textarea");area.value=code;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch{}area.remove();
+  byId("codeHelp").textContent=ok?"Code copié : "+code:"Copie manuellement : "+code;
+ }
+});
+byId("resetBunker").addEventListener("click",()=>{if(!confirm("Effacer les six chiffres et les repères du bunker ? Le plateau 4×4 restera intact."))return;notebook={entries:{},baseline:{},activeDate:11};activeType=null;draft={};persist();renderBaseline();renderAll()});
+function selectTab(bunker){
+ byId("boardsView").classList.toggle("hidden",bunker);byId("bunkerView").classList.toggle("hidden",!bunker);
+ byId("tabBoards").classList.toggle("selected",!bunker);byId("tabBunker").classList.toggle("selected",bunker);
+ byId("tabBoards").setAttribute("aria-selected",String(!bunker));byId("tabBunker").setAttribute("aria-selected",String(bunker));
+ if(bunker&&typeof stopAuto==="function")stopAuto();
+ try{localStorage.setItem("tenebrae-active-tab",bunker?"bunker":"boards")}catch{}
+}
+byId("tabBoards").addEventListener("click",()=>selectTab(false));byId("tabBunker").addEventListener("click",()=>selectTab(true));
+const stored=notebook.entries[notebook.activeDate];if(stored){activeType=stored.type;draft={...stored.values}}
+renderBaseline();renderAll();persist();
+try{selectTab(localStorage.getItem("tenebrae-active-tab")==="bunker")}catch{selectTab(false)}
+})();
+
 </script>
 </body></html>
