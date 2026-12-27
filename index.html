@@ -13,14 +13,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .board-area{max-width:430px;margin:auto}.columns{display:grid;grid-template-columns:repeat(4,1fr);margin-left:24px;padding-bottom:7px;gap:6px;text-align:center;font-size:11px;color:var(--sub);font-weight:800;letter-spacing:1px}.boardrow{display:flex;gap:6px}.rowlabels{display:grid;width:18px;grid-template-rows:repeat(4,1fr);gap:6px;align-items:center;text-align:center;color:var(--sub);font-size:11px;font-weight:800}.board{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;aspect-ratio:1;position:relative}.cell{position:relative;border:1px solid #465763;border-radius:9px;aspect-ratio:1;display:grid;place-items:center;padding:0;background:#27343f;transition:background .15s,border .15s;min-width:0;overflow:hidden}.cell:nth-child(8n+2),.cell:nth-child(8n+4),.cell:nth-child(8n+5),.cell:nth-child(8n+7){background:#222e38}.cell:hover:not(:disabled){border-color:var(--blue)}.cell.empty::before{content:"";width:3px;height:3px;border-radius:50%;background:#50616e}.cell:disabled{opacity:1}.cell.source{background:#465332;border:2px solid var(--accent);box-shadow:0 0 0 2px #d9f36233}.cell.target{border:2px dashed var(--accent);background:#36443a}.cell.removed{animation:drop .48s ease both}@keyframes drop{from{box-shadow:inset 0 0 0 3px #f6cb73;background:#624c2e}to{box-shadow:none}}.move-arrow{display:flex;align-items:center;position:absolute;z-index:5;height:4px;transform-origin:0 50%;background:var(--accent);box-shadow:0 0 8px #111;border-radius:5px;pointer-events:none}.move-arrow:after{content:"";position:absolute;right:-1px;border:7px solid transparent;border-left:11px solid var(--accent);border-right:0}
 .board-caption{display:flex;justify-content:space-between;gap:8px;color:var(--sub);font-size:12px;margin:12px 0 17px}.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}.secondary,.primary,.nav{border:1px solid var(--line);border-radius:11px;background:#23313b;color:var(--ink);min-height:43px;padding:10px 12px;font-size:13px;font-weight:700}.secondary:hover,.nav:hover:not(:disabled){background:#30414d}.primary{background:var(--accent);color:#182013;border-color:var(--accent);width:100%;font-size:15px;min-height:49px}.primary:hover{background:#e8ff99}.primary:active,.secondary:active{transform:translateY(1px)}.status{font-size:13px;line-height:1.5;margin:12px 0 0;color:var(--sub)}.status.error{color:#ffb5a5}.solve-panel{min-height:385px}.empty-state{min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub);padding:22px 10px}.empty-state .symbol{border:1px dashed #647787;background:#23313b;color:var(--blue);border-radius:22px;width:62px;height:62px;display:grid;place-items:center;font-size:31px;margin-bottom:14px}.empty-state h3{color:var(--ink);font-size:17px;margin:0 0 6px}.empty-state p{font-size:13px;max-width:260px;margin:0}.rules{border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:13px}.rules summary{font-weight:700;color:var(--ink);cursor:pointer}.rules ul{padding-left:19px;line-height:1.65;margin-bottom:0}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{display:inline-flex;font-size:11px;font-weight:750;padding:6px 10px;border-radius:80px;color:var(--accent);background:#344532;white-space:nowrap}.progress{height:5px;background:#2c3c47;border-radius:20px;overflow:hidden;margin-bottom:18px}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.instruction{background:#222f39;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:10px;display:flex;align-items:center;gap:14px}.instruction .dir{width:52px;height:52px;display:grid;place-items:center;background:var(--accent);color:#162111;font-size:34px;border-radius:12px;flex-shrink:0}.instruction .small{color:var(--sub);font-size:12px;margin-bottom:3px}.instruction strong{font-size:20px;letter-spacing:-.5px}.instruction p{margin:3px 0 0;font-size:12px;color:var(--sub)}.navigation{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;margin-bottom:13px}.navigation .primary{min-height:42px;font-size:13px}.player-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.moves{max-height:300px;overflow:auto;display:grid;gap:5px;overscroll-behavior:contain}.move{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#1a252d;border:1px solid transparent;border-radius:9px;padding:8px 9px;font-size:13px;color:var(--sub)}.move.current{border-color:#697a45;background:#2d3b31;color:var(--ink)}.move.done{opacity:.7}.move .number{width:24px;flex-shrink:0;font-size:11px;text-align:center;color:var(--sub)}.move .direction{margin-left:auto;font-size:16px;font-weight:750}.move b{color:var(--ink);font-weight:700}.hidden{display:none!important}.spinner{width:32px;height:32px;border:3px solid #42535d;border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}@keyframes spin{to{transform:rotate(360deg)}}footer{color:#8b9ca8;font-size:11px;text-align:center;margin:20px 0 0;line-height:1.5}footer a{color:var(--sub)}@media(max-width:720px){main{padding:18px 12px max(22px,env(safe-area-inset-bottom))}header{margin-bottom:18px}.offline{display:none!important}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:15px;border-radius:17px}.palette{margin-bottom:15px}.board-area{max-width:380px}.solve-panel{min-height:0}.empty-state{min-height:180px;padding:20px 5px}.moves{max-height:250px}.toolbar .secondary{font-size:12px;padding:9px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .app-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#141e25;margin-bottom:18px}.app-tabs button{border:1px solid transparent;background:transparent;color:var(--sub);border-radius:9px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750;font-size:14px;padding:8px 5px}.app-tabs button.selected{background:#2c3b32;color:var(--accent);border-color:#617044}.tab-icon{font-size:20px}#tabCount{font-size:11px;background:#34444f;color:var(--ink);border-radius:6px;padding:3px 6px}.bunker-top{margin-bottom:18px}.quick-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick-guide div{display:flex;align-items:flex-start;gap:10px;background:#23313b;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:14px;font-weight:700}.quick-guide b{display:grid;place-items:center;flex-shrink:0;width:25px;height:25px;border:1px solid #6d8248;border-radius:8px;color:var(--accent);font-size:13px}.quick-guide small{display:block;color:var(--sub);font-weight:400;font-size:12px;line-height:1.45;margin-top:3px}.bunker-note{margin-top:12px}.date-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:22px}.date-btn{background:#141e25;border:1px solid var(--line);border-radius:12px;min-height:78px;text-align:left;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px}.date-btn.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#2c3b32}.date-btn small{display:block;color:var(--sub);font-size:10px;text-transform:uppercase;letter-spacing:1px}.date-btn strong{font-size:24px;line-height:1.15}.date-btn .recorded{color:var(--accent);font-size:20px;font-weight:750}.date-btn .missing{color:var(--sub);font-size:17px}.clue-head{display:flex;justify-content:space-between;align-items:center;gap:4px}.clue-head h2{font-size:17px}.clue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.clue-btn{background:#222f39;border:1px solid var(--line);min-height:84px;border-radius:12px;padding:10px;text-align:left;display:flex;align-items:flex-start;gap:9px}.clue-btn.active{border-color:var(--accent);background:#2c3b32}.clue-icon{font-size:22px;display:grid;place-items:center;flex-shrink:0;width:30px;height:31px;color:var(--blue)}.clue-btn b{display:block;font-size:13px;line-height:1.25;color:var(--ink)}.clue-btn small{display:block;font-size:11px;color:var(--sub);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.clue-btn .reference{color:var(--accent)}.code-strip{display:grid;grid-template-columns:repeat(6,1fr) 24px;gap:5px;margin:0 0 12px}.code-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.code-item strong,.code-hash{display:grid;place-items:center;width:100%;height:48px;border-radius:9px;background:#131d25;border:1px solid var(--line);font-size:23px;font-variant-numeric:tabular-nums}.code-item.found strong{background:#303e2d;border-color:#536942;color:var(--accent)}.code-item small{font-size:10px;color:var(--sub);white-space:nowrap}.code-hash{font-size:18px;color:var(--sub);margin-top:0}.bunker-divider{height:1px;background:var(--line);margin:18px 0}.converter h3{margin:0 0 6px;font-size:19px;letter-spacing:-.3px}.converter p{font-size:13px;margin:6px 0;color:var(--sub)}.converter .guide-label{font-size:12px;color:var(--accent);margin-bottom:7px;letter-spacing:.5px}.converter .input-zone{margin:12px 0}.bunker-input{display:block;width:100%;min-height:45px;padding:10px 12px;background:#141e25;border:1px solid #52636f;color:var(--ink);font:inherit;font-size:16px;border-radius:10px}.bunker-input:focus{outline:2px solid var(--blue);outline-offset:1px}.converter label,.baseline label{display:block;font-size:12px;font-weight:700;margin:0 0 6px;color:var(--sub)}.value-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.value-grid.hour-grid{grid-template-columns:repeat(4,1fr)}.value-btn{border:1px solid #52636f;background:#222f39;border-radius:9px;min-height:43px;padding:5px;color:var(--ink);font-size:17px;font-weight:700}.value-btn.active{background:var(--accent);border-color:var(--accent);color:#182013}.value-btn small{display:block;font-size:9px;color:inherit;font-weight:500}.formula-result{background:#141e25;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:12px;padding:11px;margin:12px 0}.formula-result strong{display:grid;place-items:center;flex-shrink:0;width:54px;height:54px;font-size:31px;color:var(--accent);background:#293a2b;border-radius:10px}.formula-result .invalid{color:var(--sub);background:#23313b}.formula-result p{margin:0;line-height:1.35}.formula-result .error-text{color:#ffb5a5}.converter-action{display:grid;grid-template-columns:1fr auto;gap:7px}.morse-display{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}.morse-display span{height:44px;background:#131d25;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:24px;color:var(--accent);font-weight:750}.morse-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.tape-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}.baseline{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.baseline summary,.source-details summary{cursor:pointer;font-weight:750;font-size:13px}.baseline-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin:16px 0 8px}.baseline .bunker-input{min-height:39px;font-size:14px;padding:7px 9px}.saved-clues{display:grid;gap:6px;margin-top:13px}.saved-clue{display:flex;align-items:center;text-align:left;gap:9px;background:#1a252d;border:1px solid var(--line);border-radius:10px;min-height:43px;padding:7px 10px;color:var(--sub);font-size:12px;width:100%;overflow:hidden}.saved-clue strong{white-space:nowrap;color:var(--ink);font-size:13px}.saved-clue span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-clue b{color:var(--accent);font-size:18px}.source-details{margin-top:18px;padding:14px 18px}.source-details a{color:var(--blue)}.quick-preset{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.quick-preset button{flex:1}.bunker-layout{grid-template-columns:1.01fr .99fr}@media(max-width:720px){.app-tabs{margin-bottom:12px}.app-tabs button{font-size:12px;gap:5px}.tab-icon{font-size:17px}.bunker-top{margin-bottom:12px}.quick-guide{grid-template-columns:1fr;gap:6px}.quick-guide div{padding:10px;align-items:center}.quick-guide small{display:inline;margin-left:4px}.bunker-layout{grid-template-columns:1fr}.clue-btn{min-height:74px;padding:8px;gap:6px}.clue-icon{width:24px}.date-grid{grid-template-columns:repeat(3,1fr)}.source-details{margin-top:12px}.code-item strong,.code-hash{height:44px}.converter-action{grid-template-columns:1fr auto}}
+.app-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.app-tabs button{min-height:44px;justify-content:flex-start;padding:8px 10px;text-align:left;overflow:hidden}.app-tabs button .tab-icon{font-size:17px;width:21px;text-align:center;flex-shrink:0}.app-tabs button .tab-name{flex:1;min-width:0;font-size:13px}.app-tabs .tab-done{color:var(--accent);font-size:13px;flex-shrink:0}.journey-progress{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--sub);font-size:12px}.journey-progress span{white-space:nowrap}.journey-progress .progress{flex:1;margin:0}.stage-head{margin-bottom:14px}.stage-head .eyebrow{margin-bottom:5px}.stage-head h2{font-size:23px}.stage-head .muted{max-width:680px}.stage-layout{grid-template-columns:1fr 1fr}.stage-panel{margin-bottom:14px}.section-title{font-size:17px;margin:0 0 8px;letter-spacing:-.3px}.stage-panel .muted{margin:5px 0 12px}.intro-steps{padding-left:21px;color:var(--sub);font-size:13px;line-height:1.55}.intro-steps li{padding:4px 0}.card-list{display:grid;gap:7px}.helper-row{border:1px solid var(--line);border-radius:11px;background:#1a252d;padding:10px;display:flex;align-items:center;gap:10px}.helper-row label{flex:1;min-width:0}.helper-row b{font-size:13px;display:block}.helper-row small{color:var(--sub);font-size:11px;display:block;margin-top:3px;line-height:1.4}.helper-row .bunker-input{flex:1;min-width:0}.stage-panel textarea.bunker-input{resize:vertical;min-height:100px;line-height:1.45}.mini-btn{border:1px solid var(--line);background:#263641;color:var(--ink);border-radius:8px;min-height:36px;min-width:35px;font-size:13px;font-weight:650;padding:7px}.mini-btn.selected{background:#344532;border-color:var(--accent);color:var(--accent)}.button-set{display:flex;gap:6px;flex-wrap:wrap}.button-set .mini-btn{flex:1;min-width:72px}.tool-inline{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.hint-box{border:1px solid #536443;background:#26362e;border-radius:12px;padding:12px;margin:10px 0;color:var(--ink);font-size:13px;line-height:1.45}.warning-box{border-color:#7c6644;background:#3e3426;color:#ffda99}.step-chip{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:#30414d;font-size:13px;font-weight:750}.step-row.active{border-color:var(--accent);background:#2c3b32}.step-row.done{opacity:.68}.rune-view{font-size:13px;color:var(--accent);font-weight:750;overflow-wrap:anywhere;max-width:110px;text-align:right}.rune-inputs .helper-row{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}.rune-inputs .bunker-input{font-size:14px}.rune-notes{font-size:11px;color:var(--sub)}.order-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.order-buttons button{text-align:left;min-height:40px}.order-buttons button:disabled{opacity:.4}.doors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}.door-choice{border:1px solid #4a5b67;background:#27343f;color:var(--sub);min-width:0;display:grid;place-items:center;gap:8px;padding:9px 3px;border-radius:10px;min-height:94px}.door-choice .door-glyph{display:grid;place-items:center;width:24px;height:36px;border:2px solid #8296a3;border-bottom:0;border-radius:2px 2px 0 0;font-size:16px}.door-choice.figure{border-color:#d99382;color:#ffb5a5;background:#402e2e}.door-choice.closed{border-color:#6e6453;color:#f6cb73;background:#3e3426}.door-choice.best{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#30422d;color:var(--accent)}.door-choice span:last-child{font-size:10px;font-weight:650}.door-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--sub)}.door-legend span{display:flex;align-items:center;gap:3px}.door-legend i{width:7px;height:7px;background:#8296a3;border-radius:50%}.door-legend .red{background:#d99382}.door-legend .yellow{background:#f6cb73}.door-legend .green{background:var(--accent)}.result-big{font-size:clamp(23px,5vw,36px);font-weight:800;letter-spacing:-.7px;color:var(--accent);margin:7px 0;overflow-wrap:anywhere}.status-list .helper-row{align-items:flex-start}.note-info{flex:1;min-width:0;line-height:1.4}.note-action{min-width:84px;font-size:11px}.note-action.found{background:#344532;color:var(--accent);border-color:#6b8249}.note-action.absent{color:var(--sub);background:#2b3842}.zone-heading{margin:16px 0 8px;color:var(--blue);font-size:13px;font-weight:750}.phase-icon{font-size:26px;line-height:1;display:grid;place-items:center;flex:0 0 35px}.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.phase-grid .helper-row{display:grid;grid-template-columns:26px 1fr 55px;gap:5px;padding:8px}.phase-grid .phase-icon{font-size:22px}.phase-grid .bunker-input{min-height:38px;padding:5px;font-size:14px}.phase-grid b{font-size:11px}.moon-slot .bunker-input{min-height:40px;font-size:14px;padding:6px 7px}.code-display{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.code-display span{display:grid;place-items:center;min-width:31px;height:43px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#131d25;color:var(--sub);font-weight:800;font-size:18px}.code-display span.found{background:#303e2d;color:var(--accent);border-color:#536942}.note-selects .helper-row{display:grid;grid-template-columns:58px 1fr;gap:8px}.note-selects .bunker-input{font-size:14px;min-height:42px;padding:6px 8px}.note-selects .tree-row{grid-template-columns:58px 1fr 1fr}.note-selects .tree-row .bunker-input{font-size:12px}.timer-display{font-size:clamp(44px,9vw,66px);font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:var(--accent);text-align:center;padding:18px 0 5px}.timer-status{text-align:center;color:var(--sub);font-size:13px;margin:0 0 15px}.timer-progress{display:grid;gap:7px}.timer-progress label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px}.timer-progress input{width:19px;height:19px;accent-color:var(--accent)}.stage-controls{display:flex;gap:8px;margin:0 0 15px}.stage-controls button:first-child{flex:1}.stage-controls button:last-child{flex:1}.stage-controls .completed{border-color:#6d8248;background:#344532;color:var(--accent)}.muted a{color:var(--blue)}.sources-all{margin:16px 0;color:var(--sub);font-size:12px}.sources-all a{color:var(--blue)}@media(max-width:720px){.app-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.app-tabs button{gap:4px;min-height:48px;padding:6px 5px}.app-tabs button .tab-icon{display:none}.app-tabs button .tab-name{font-size:11px}.app-tabs .tab-done{font-size:11px}#tabCount{display:none}.stage-layout{grid-template-columns:1fr;gap:10px}.stage-panel{margin-bottom:8px}.phase-grid{grid-template-columns:1fr}.phase-grid .helper-row{grid-template-columns:30px 1fr 70px}.door-choice{min-height:81px;gap:6px;padding:6px 1px}.door-choice .door-glyph{width:22px;height:30px}.door-choice span:last-child{font-size:9px}.note-selects .tree-row{grid-template-columns:49px 1fr 1fr}.code-display span{height:39px;font-size:16px;min-width:26px;padding:0 4px}.stage-head h2{font-size:21px}.stage-controls{margin-top:5px}}
 </style>
 </head>
 <body><main>
 <header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><p class="eyebrow">Assistant de puzzle GTA VI</p><h1>Tenebrae Lux <span style="color:var(--sub);font-weight:400">· Solveur</span></h1></div></div><span class="offline"><i class="dot"></i> 100 % hors ligne</span></header>
-<nav class="app-tabs" role="tablist" aria-label="Énigmes">
-<button id="tabBoards" role="tab" aria-selected="true" aria-controls="boardsView" class="selected"><span class="tab-icon">▦</span> Plateaux 4×4</button>
-<button id="tabBunker" role="tab" aria-selected="false" aria-controls="bunkerView"><span class="tab-icon">☎</span> Bunker · téléphone <span id="tabCount">0/6</span></button>
-</nav>
+<div class="journey-progress"><span id="journeyProgressText">0/9 étapes validées</span><div class="progress"><i id="journeyProgressBar" style="width:0%"></i></div></div><nav id="journeyTabs" class="app-tabs" role="tablist" aria-label="Étapes du jeu"><button id="tabBoards" role="tab" aria-selected="true" aria-controls="boardsView" class="selected"><span class="tab-icon">▦</span><span class="tab-name">1. Plateaux</span><span class="tab-done" id="doneBoards"></span></button><button id="tabBunker" role="tab" aria-selected="false" aria-controls="bunkerView" class=""><span class="tab-icon">☎</span><span class="tab-name">2. Bunker</span><span id="tabCount">0/6</span><span class="tab-done" id="doneBunker"></span></button><button id="tabBridge" role="tab" aria-selected="false" aria-controls="bridgeView" class=""><span class="tab-icon">⌘</span><span class="tab-name">3. Pont</span><span class="tab-done" id="doneBridge"></span></button><button id="tabLighthouse" role="tab" aria-selected="false" aria-controls="lighthouseView" class=""><span class="tab-icon">▯</span><span class="tab-name">4. Phare</span><span class="tab-done" id="doneLighthouse"></span></button><button id="tabNotes" role="tab" aria-selected="false" aria-controls="notesView" class=""><span class="tab-icon">▤</span><span class="tab-name">5. 9 notes</span><span class="tab-done" id="doneNotes"></span></button><button id="tabMoon" role="tab" aria-selected="false" aria-controls="moonView" class=""><span class="tab-icon">◐</span><span class="tab-name">6. Lunes</span><span class="tab-done" id="doneMoon"></span></button><button id="tabTen" role="tab" aria-selected="false" aria-controls="tenView" class=""><span class="tab-icon">#</span><span class="tab-name">7. 10 notes</span><span class="tab-done" id="doneTen"></span></button><button id="tabTree" role="tab" aria-selected="false" aria-controls="treeView" class=""><span class="tab-icon">♢</span><span class="tab-name">8. Arbre</span><span class="tab-done" id="doneTree"></span></button><button id="tabFinale" role="tab" aria-selected="false" aria-controls="finaleView" class=""><span class="tab-icon">◷</span><span class="tab-name">9. Fin secrète</span><span class="tab-done" id="doneFinale"></span></button></nav>
 <div class="layout" id="boardsView" role="tabpanel" aria-labelledby="tabBoards">
 <section class="panel" aria-labelledby="boardtitle">
 <div class="panel-head"><div><h2 id="boardtitle">Ton plateau</h2><p class="muted" id="boardhelp">Choisis une pièce, puis touche les cases.</p></div><span class="pill" id="mode">Édition</span></div>
@@ -82,7 +80,39 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
   </div>
   <details class="panel source-details"><summary>Règles et sources du carnet</summary><p class="muted">Le code est propre à chaque partie. L'assistant utilise tes observations réelles ; il ne devine pas une anomalie que tu n'as pas saisie. Pour les combinaisons inhabituelles, vérifie les indices dans le jeu.</p><p class="muted"><a href="https://www.pushsquare.com/guides/gta-6-tenebrae-lux-walkthrough-and-puzzle-solutions" target="_blank" rel="noopener">Push Square</a> · <a href="https://www.gtaboom.com/gta-6-tenebrae-lux-guide-every-puzzle-solution-all-11-notes-and-the-secret-ending-7d73" target="_blank" rel="noopener">GTA BOOM</a> · <a href="https://gta.guide/gta-6/guides/tenebrae-lux-phone-puzzle" target="_blank" rel="noopener">GTA Guide</a></p></details>
 </section>
-<footer>Outil compagnon indépendant, non officiel. Aucun compte, aucune connexion requise. <a href="https://tenebraelux.org/sliding-puzzles/" target="_blank" rel="noopener noreferrer">Règles de référence</a>.</footer>
+<section id="bridgeView" class="hidden" role="tabpanel" aria-labelledby="tabBridge">
+<div class="panel stage-head"><p class="eyebrow">Étape 3</p><h2>Le pont des runes</h2><p class="muted">Lis le poème, associe chaque objet à sa rune, puis traverse dans l'ordre obtenu. Les associations changent selon ta partie.</p></div>
+<div class="layout stage-layout">
+<section class="panel stage-panel"><h3 class="section-title">A. Associer les statues</h3><p class="muted">Mets-toi devant une arche pour voir, dans le même axe, le symbole au-dessus et l'objet au loin. Une rune est près des pierres de l'arche effondrée, côté poulie.</p><div id="runeMap" class="rune-inputs card-list"></div><p class="muted">Écris un nom reconnaissable pour chaque symbole : « rond + trait », « croix », etc. Aucun symbole n'est prédéfini.</p></section>
+<section class="panel stage-panel"><h3 class="section-title">B. Déchiffrer le poème</h3><p class="muted">Tape ou colle le poème (ligne par ligne) pour obtenir une suggestion. Les lignes consacrées au repos peuvent être des pièges ; ne compte chaque objet qu'une fois.</p><textarea id="bridgePoem" class="bunker-input" placeholder="Poème de ta partie, une ligne par vers…" aria-label="Poème du pont"></textarea><div class="tool-inline"><button class="secondary" id="parsePoem">Analyser le poème</button><button class="secondary" id="clearOrder">Effacer l'ordre</button></div><div id="poemAnalysis"></div><p class="muted">Tu peux aussi toucher les sept objets dans l'ordre où ils apparaissent dans le poème.</p><div id="bridgeOrderChoices" class="order-buttons"></div><div id="bridgeOrder" class="card-list"></div></section>
+</div>
+<section class="panel stage-panel"><h3 class="section-title">C. Traverser le pont</h3><div id="bridgeNext" class="hint-box"></div><div id="bridgeWalk" class="card-list"></div><div class="tool-inline"><button id="bridgePrev" class="secondary">← Précédent</button><button id="bridgeAdvance" class="primary">Rune franchie →</button></div><div class="tool-inline"><button class="secondary" id="bridgeMistake">Erreur sur une dalle</button><button class="secondary" id="bridgeReset">Nouvelle configuration</button></div><p class="muted" id="bridgeError"></p></section>
+</section>
+<section id="lighthouseView" class="hidden" role="tabpanel" aria-labelledby="tabLighthouse">
+<div class="panel stage-head"><p class="eyebrow">Étape 4</p><h2>Les portes du phare</h2><p class="muted">Pour chaque salle, observe les portes prises par les silhouettes, puis choisis la porte libre la plus éloignée de la silhouette la plus proche.</p></div>
+<div class="layout stage-layout"><section class="panel stage-panel"><h3 class="section-title">Reproduis ce que tu vois</h3><p class="muted">Numérote les portes de gauche à droite. Touche une porte pour faire défiler ses états : libre, silhouette, hors service. Appuie à nouveau pour revenir à libre.</p><div class="door-legend"><span><i></i> Libre</span><span><i class="red"></i> Silhouette</span><span><i class="yellow"></i> Hors service</span><span><i class="green"></i> Meilleur choix</span></div><div class="doors" id="doorChoices"></div><div class="tool-inline"><button id="doorClear" class="secondary">Effacer la salle</button><button id="doorNext" class="primary">Salle suivante →</button></div></section><section class="panel stage-panel"><h3 class="section-title">Porte recommandée</h3><div id="doorResult" class="hint-box"></div><div id="doorDistances" class="card-list"></div><p class="muted" id="doorRound"></p><p class="muted">En cas d'égalité, privilégie une extrémité si elle fait partie des choix maximaux. Les guides ne garantissent pas une règle universelle de départage.</p><button id="doorReset" class="secondary" style="width:100%">Recommencer les salles</button></section></div>
+</section>
+<section id="notesView" class="hidden" role="tabpanel" aria-labelledby="tabNotes">
+<div class="panel stage-head"><div class="panel-head"><div><p class="eyebrow">Étape 5</p><h2>Les neuf premières notes</h2><p class="muted">17 emplacements possibles pour 9 notes. Vérifie ton total dans le menu Notes du jeu. Les trouver pendant les énigmes précédentes évite un aller-retour.</p></div><span class="pill" id="notesCount">0/9</span></div><div class="progress"><i id="notesProgress" style="width:0%"></i></div><p id="notesStatus" class="muted"></p></div>
+<section class="panel stage-panel"><h3 class="section-title">Carnet des emplacements</h3><p class="muted">Touche l'état à droite : à vérifier → trouvée → absente. La numérotation ci-dessous identifie uniquement les lieux, pas l'ordre des notes du menu.</p><div id="noteLocations" class="card-list status-list"></div><button id="notesReset" class="secondary" style="width:100%;margin-top:12px">Réinitialiser les notes</button></section>
+</section>
+<section id="moonView" class="hidden" role="tabpanel" aria-labelledby="tabMoon">
+<div class="panel stage-head"><p class="eyebrow">Étape 6</p><h2>Le calendrier lunaire · note 10</h2><p class="muted">Une fois neuf notes obtenues, retourne dans le bunker. La porte près de la console est ouverte : examine le papier sous le personnage allongé. Six lunes sont dessinées dans un ordre précis.</p></div>
+<div class="layout stage-layout"><section class="panel stage-panel"><h3 class="section-title">A. Calendrier du bunker</h3><p class="muted">Associe chaque phase au jour du mois qui porte le même dessin sur ton calendrier. Il est inutile de renseigner les phases qui n'y figurent pas.</p><div id="moonCalendar" class="phase-grid"></div><p class="muted">Compare surtout la partie éclairée, gauche ou droite. Les images sont des repères génériques, pas les symboles originaux du jeu.</p></section><section class="panel stage-panel"><h3 class="section-title">B. Lunes de la note</h3><p class="muted">Choisis les six phases de gauche à droite, répétitions comprises. Si tu as directement repéré la date, indique-la dans la case « jour direct ».</p><div id="moonSequence" class="card-list"></div><div id="moonCode" class="code-display"></div><div id="moonResult" class="hint-box"></div><button id="moonCopy" class="primary">Copier le code</button><p class="muted">Compose le code suivi de # sur le téléphone. Si accepté, retourne au lit et prends la note 10.</p><button id="moonReset" class="secondary" style="width:100%">Effacer le calendrier</button></section></div>
+</section>
+<section id="tenView" class="hidden" role="tabpanel" aria-labelledby="tabTen">
+<div class="panel stage-head"><p class="eyebrow">Étape 7</p><h2>Le code des dix notes</h2><p class="muted">Dans le menu Notes, chaque texte évoque un nombre de 1 à 10. Indique les thèmes dans l'ordre affiché dans TON menu, pas dans l'ordre des nombres. Le 10 se compose « 1 puis 0 ».</p></div>
+<div class="layout stage-layout"><section class="panel stage-panel"><h3 class="section-title">Associe les dix pages</h3><div id="tenInputs" class="card-list note-selects"></div><button id="tenReset" class="secondary" style="width:100%;margin-top:12px">Effacer les associations</button></section><section class="panel stage-panel"><h3 class="section-title">Code à composer</h3><div id="tenCode" class="code-display"></div><div id="tenResult" class="hint-box"></div><button id="tenCopy" class="primary">Copier le code</button><div class="bunker-divider"></div><h3 class="section-title">Trouver la note 11</h3><p class="muted">Après validation du code par le téléphone, retourne au pont. Inspecte les deux rambardes et les bases des lanternes/piliers aux extrémités. La note peut se confondre avec la pierre.</p></section></div>
+</section>
+<section id="treeView" class="hidden" role="tabpanel" aria-labelledby="tabTree">
+<div class="panel stage-head"><p class="eyebrow">Étape 8</p><h2>L'arbre de vie · dernier code</h2><p class="muted">Après avoir ramassé la onzième note, les dix premières contiennent chacune un mot en gras. Pour chaque page, sélectionne ce mot. Le numéro déchiffré à l'étape précédente est conservé. Ignore la note 11.</p></div>
+<div class="layout stage-layout"><section class="panel stage-panel"><h3 class="section-title">Mots en gras du menu Notes</h3><div id="treeInputs" class="card-list note-selects"></div><button id="treeReset" class="secondary" style="width:100%;margin-top:12px">Effacer seulement les mots</button></section><section class="panel stage-panel"><h3 class="section-title">Ordre de l'arbre</h3><div id="treeSlots" class="card-list"></div><div id="treeCode" class="code-display"></div><div id="treeResult" class="hint-box"></div><button id="treeCopy" class="primary">Copier le dernier code</button><p class="muted">Compose ce code au téléphone. Le mot en gras donne la position dans le code ; le chiffre associé au texte donne la valeur. Le 10 reste deux chiffres.</p></section></div>
+</section>
+<section id="finaleView" class="hidden" role="tabpanel" aria-labelledby="tabFinale">
+<div class="panel stage-head"><p class="eyebrow">Étape 9</p><h2>La fin secrète · défi chronométré</h2><p class="muted">Après acceptation du dernier code, rejoins le petit quai avant le conteneur sur la côte. La porte auparavant fermée s'ouvre. Interagis avec l'ordinateur dans la pièce pour lancer une nouvelle partie chronométrée.</p></div>
+<div class="layout stage-layout"><section class="panel stage-panel"><h3 class="section-title">Chronomètre compagnon</h3><p class="muted">Suis la durée affichée par le jeu. Les guides diffèrent : GTA BOOM indique 22:18 tandis que Push Square recommande 20:00. Par prudence, 20:00 est présélectionné.</p><select id="timerDuration" class="bunker-input" aria-label="Durée du chronomètre"><option value="1200">20 min · objectif prudent</option><option value="1338">22 min 18 s · durée documentée</option></select><div id="timerClock" class="timer-display" role="timer">20:00</div><p class="timer-status" id="timerStatus">Prêt à démarrer</p><div class="tool-inline"><button id="timerStart" class="primary">Démarrer</button><button id="timerReset" class="secondary">Réinitialiser</button></div><p class="muted">Le minuteur n'est pas relié au jeu. Lance-le au même moment que le défi. Le temps continue même si tu changes d'onglet.</p></section><section class="panel stage-panel"><h3 class="section-title">Parcours express</h3><p class="muted">Les indices peuvent être nouveaux : ressaisis les plateaux, les dates et les runes. Tu n'as pas à refaire les onze notes durant cette tentative.</p><div id="speedChecks" class="timer-progress"></div><p class="muted">Utilise les quatre premiers onglets pour résoudre les nouvelles énigmes. Sauvegarde le code de ta partie d'origine si tu souhaites le conserver avant de réinitialiser son carnet.</p></section></div>
+</section>
+<div class="stage-controls"><button class="secondary" id="stageDone">Valider dans le jeu</button><button class="secondary" id="stageNext">Étape suivante →</button></div><p class="sources-all"><span id="journeySave">Sauvegarde locale</span> · Références : <a href="https://www.gtaboom.com/gta-6-tenebrae-lux-guide-every-puzzle-solution-all-11-notes-and-the-secret-ending-7d73" target="_blank" rel="noopener">GTA BOOM</a> · <a href="https://www.pushsquare.com/guides/gta-6-tenebrae-lux-walkthrough-and-puzzle-solutions" target="_blank" rel="noopener">Push Square</a> · <a href="https://gta.guide/gta-6/guides/tenebrae-lux-phone-puzzle" target="_blank" rel="noopener">GTA Guide</a></p><footer>Outil compagnon indépendant, non officiel. Aucun compte, aucune connexion requise. <a href="https://tenebraelux.org/sliding-puzzles/" target="_blank" rel="noopener noreferrer">Règles de référence</a>.</footer>
 </main>
 <script>
 "use strict";
@@ -432,17 +462,274 @@ byId("copyBunker").addEventListener("click",async()=>{
  }
 });
 byId("resetBunker").addEventListener("click",()=>{if(!confirm("Effacer les six chiffres et les repères du bunker ? Le plateau 4×4 restera intact."))return;notebook={entries:{},baseline:{},activeDate:11};activeType=null;draft={};persist();renderBaseline();renderAll()});
-function selectTab(bunker){
- byId("boardsView").classList.toggle("hidden",bunker);byId("bunkerView").classList.toggle("hidden",!bunker);
- byId("tabBoards").classList.toggle("selected",!bunker);byId("tabBunker").classList.toggle("selected",bunker);
- byId("tabBoards").setAttribute("aria-selected",String(!bunker));byId("tabBunker").setAttribute("aria-selected",String(bunker));
- if(bunker&&typeof stopAuto==="function")stopAuto();
- try{localStorage.setItem("tenebrae-active-tab",bunker?"bunker":"boards")}catch{}
-}
-byId("tabBoards").addEventListener("click",()=>selectTab(false));byId("tabBunker").addEventListener("click",()=>selectTab(true));
 const stored=notebook.entries[notebook.activeDate];if(stored){activeType=stored.type;draft={...stored.values}}
 renderBaseline();renderAll();persist();
-try{selectTab(localStorage.getItem("tenebrae-active-tab")==="bunker")}catch{selectTab(false)}
+
+})();
+
+</script>
+<script>
+"use strict";
+(()=>{
+const stages=[
+ ["boards","Boards","▦","Plateaux"],["bunker","Bunker","☎","Bunker"],["bridge","Bridge","⌘","Pont"],["lighthouse","Lighthouse","▯","Phare"],["notes","Notes","▤","9 notes"],["moon","Moon","◐","Lunes"],["ten","Ten","#","10 notes"],["tree","Tree","♢","Arbre"],["finale","Finale","◷","Fin secrète"]
+];
+const objects=[
+{id:"moon",icon:"☾",name:"Statue de la lune",keys:["moonlight","moon","lunar","lune","lunaire","clair de lune"]},
+{id:"sun",icon:"☀",name:"Cadran solaire",keys:["sunrise","sun","solar","dawn","soleil","solaire","aube","lever du soleil"]},
+{id:"tree",icon:"♣",name:"Arbre",keys:["forest","forests","woods","woodland","foret","forets","bois","arbres","arbre"]},
+{id:"fire",icon:"♨",name:"Brasero",keys:["fire","flame","flames","fiery","furnace","scorch","heat","feu","flamme","flammes","chaleur","fournaise","brasier"]},
+{id:"gold",icon:"♜",name:"Trophée",keys:["gold","golden","treasure","trove","prize","riches","or","dore","doree","tresor","richesses","trophee"]},
+{id:"earth",icon:"◒",name:"Pot de terre",keys:["earth","earthly","soil","ground","mound","terre","sol","terrestre","argile"]},
+{id:"water",icon:"≈",name:"Fontaine",keys:["water","river","rivers","drink","swamps","wetlands","lakes","eau","riviere","rivieres","boire","marais","lac","lacs"]}
+];
+const locations=[
+["Plage et cabanes","Caisse du premier plateau","Dans la première cabane, inspecte le support de l'énigme.",true],
+["Plage et cabanes","Barque retournée","Sur le sable entre les deux premières cabanes.",false],
+["Plage et cabanes","Caisse extérieure","À droite de l'entrée de la deuxième cabane.",false],
+["Plage et cabanes","Crochet mural","Dans la deuxième cabane, avec corde et balance de pêche.",false],
+["Plage et cabanes","Rambarde","Fais le tour de la deuxième cabane et regarde également les caisses.",false],
+["Plage et cabanes","Table de la cabane en hauteur","Résous le plateau derrière la cabane pour ouvrir sa porte.",true],
+["Plage et cabanes","Conteneur côtier","Après le quai, déverrouille le conteneur avec le plateau voisin.",true],
+["Bunker","Caisses de l'entrée","Avant les escaliers qui conduisent au téléphone.",false],
+["Bunker","Caisse du côté gauche","Dans la salle où se trouve le téléphone.",false],
+["Bunker","Vanne murale","Regarde autour et derrière la vanne.",false],
+["Bunker","Chariots plats","Dans le passage accessible après le code du téléphone.",false],
+["Bunker","Escaliers extérieurs","Petit recoin des marches, après la sortie.",false],
+["Ruines et phare","Poteau près du poème","Du côté droit de la plaque, à l'entrée des ruines.",false],
+["Ruines et phare","Caisse près de la poulie","Au fond des ruines, vers le mécanisme de levage.",false],
+["Ruines et phare","Caisse de la pièce latérale","Dans la partie droite des ruines, près du petit mur.",false],
+["Ruines et phare","Cabane au-delà du pont","Après le pont, retourne au brasero des ruines et approche-le dans le jeu pour activer le tatouage ; traverse de nouveau et entre dans la cabane.",true],
+["Ruines et phare","Boîte aux lettres du phare","En montant les marches extérieures, près de la porte au sommet.",false]
+];
+const phases=[
+["new","🌑","Disque sombre"],["wax","🌒","Croissant clair à droite"],["first","🌓","Moitié claire à droite"],["waxg","🌔","Presque pleine, sombre à gauche"],["full","🌕","Disque clair"],["wang","🌖","Presque pleine, sombre à droite"],["last","🌗","Moitié claire à gauche"],["wan","🌘","Croissant clair à gauche"]
+];
+const themes=["","Unité / le nombre un","Jumeaux / deux faces / astres opposés","Triade / groupes de trois","Saisons / éléments / cavités du cœur","Sens / doigts / blessures","Somme et produit des trois premiers nombres","Sept / marche de sept","Octave / araignée / octogone / bille","Vies / muses / carte de l'Ermite","Neuf frères + le narrateur"];
+const spheres=[
+["Crown","Couronne"],["Wisdom","Sagesse"],["Understanding","Compréhension"],["Mercy","Miséricorde"],["Severity","Sévérité"],["Beauty","Beauté"],["Victory","Victoire"],["Splendor","Splendeur"],["Foundation","Fondation"],["Kingdom","Royaume"]
+];
+const speedy=["Trois plateaux résolus","Code du bunker accepté","Pont des runes traversé","Dernière porte du phare franchie"];
+const storageKey="tenebrae-journey-v3";
+const blank=()=>({done:{},bridge:{runes:{},order:[],poem:"",step:0,mistakes:0},doors:{cells:Array(7).fill(0),round:1},notes:Array(17).fill(0),moon:{calendar:{},slots:Array.from({length:6},()=>({phase:"",day:""}))},numbers:Array(10).fill(0),words:Array(10).fill(0),timer:{duration:1200,start:null,checks:Array(4).fill(false)}});
+let model=blank(),currentTab="boards",localAvailable=true;
+function validInt(v,min,max){return Number.isInteger(v)&&v>=min&&v<=max}
+function safeText(v,max){return typeof v==="string"?v.slice(0,max):""}
+function sanitize(raw){
+ const s=blank();if(!raw||typeof raw!=="object")return s;
+ for(const [id] of stages)s.done[id]=raw.done?.[id]===true;
+ for(const o of objects)s.bridge.runes[o.id]=safeText(raw.bridge?.runes?.[o.id],60);
+ s.bridge.poem=safeText(raw.bridge?.poem,4000);
+ if(Array.isArray(raw.bridge?.order))s.bridge.order=[...new Set(raw.bridge.order.filter(id=>objects.some(o=>o.id===id)))].slice(0,7);
+ if(validInt(raw.bridge?.step,0,s.bridge.order.length))s.bridge.step=raw.bridge.step;
+ if(validInt(raw.bridge?.mistakes,0,3))s.bridge.mistakes=raw.bridge.mistakes;
+ if(Array.isArray(raw.doors?.cells)&&raw.doors.cells.length===7)s.doors.cells=raw.doors.cells.map(v=>validInt(v,0,2)?v:0);
+ if(validInt(raw.doors?.round,1,999))s.doors.round=raw.doors.round;
+ if(Array.isArray(raw.notes)&&raw.notes.length===17)s.notes=raw.notes.map(v=>validInt(v,0,2)?v:0);
+ for(const [id] of phases){const d=String(raw.moon?.calendar?.[id]??"");s.moon.calendar[id]=/^\d{1,2}$/.test(d)&&+d>=1&&+d<=31?d:""}
+ if(Array.isArray(raw.moon?.slots)&&raw.moon.slots.length===6)s.moon.slots=raw.moon.slots.map(r=>({phase:phases.some(p=>p[0]===r?.phase)?r.phase:"",day:/^\d{1,2}$/.test(String(r?.day??""))&&+r.day>=1&&+r.day<=31?String(r.day):""}));
+ if(Array.isArray(raw.numbers)&&raw.numbers.length===10)s.numbers=raw.numbers.map(v=>validInt(v,0,10)?v:0);
+ if(Array.isArray(raw.words)&&raw.words.length===10)s.words=raw.words.map(v=>validInt(v,0,10)?v:0);
+ if([1200,1338].includes(raw.timer?.duration))s.timer.duration=raw.timer.duration;
+ if(Number.isFinite(raw.timer?.start)&&raw.timer.start>0)s.timer.start=raw.timer.start;
+ if(Array.isArray(raw.timer?.checks)&&raw.timer.checks.length===4)s.timer.checks=raw.timer.checks.map(v=>v===true);
+ return s
+}
+try{model=sanitize(JSON.parse(localStorage.getItem(storageKey)));currentTab=localStorage.getItem("tenebrae-active-tab")||"boards"}catch{}
+const id=x=>document.getElementById(x);
+function el(tag,cls="",txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function btn(cls,txt,fn){const n=el("button",cls,txt);n.type="button";n.addEventListener("click",fn);return n}
+function txt(idName,x){id(idName).textContent=x}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(model));localAvailable=true}catch{localAvailable=false}
+ if(id("journeySave"))txt("journeySave",localAvailable?"Sauvegarde locale active":"Sauvegarde locale indisponible")
+}
+function makeSelect(value,entries,aria,onChange){
+ const select=el("select","bunker-input");
+ for(const [v,label] of entries){const opt=el("option","",label);opt.value=String(v);select.append(opt)}select.value=String(value);select.setAttribute("aria-label",aria);select.addEventListener("change",()=>onChange(select.value));return select
+}
+function input(value,placeholder,aria,onChange,mode="text",maxLength=60){
+ const i=el("input","bunker-input");i.type="text";i.value=value;i.placeholder=placeholder;i.inputMode=mode;i.maxLength=maxLength;i.setAttribute("aria-label",aria);i.addEventListener("input",()=>onChange(i.value));return i
+}
+function removeChildren(node){node.replaceChildren()}
+function toggleWarn(idName,message,bad=false){const n=id(idName);n.textContent=message;n.classList.toggle("warning-box",bad)}
+function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ")}
+function matchPoem(poem){
+ const order=[],review=[],summary=[];const rows=String(poem).split(/\r?\n/).filter(x=>x.trim());
+ for(const line of rows){
+  const n=normalize(line),matches=[];
+  if(/^(the eternal march|eternal march|marche eternelle)\s*$/i.test(n.trim()))continue;
+  for(const o of objects){
+   let best=Infinity;
+   for(const keyword of o.keys){if(keyword==="or"&&!/\b(le|la|les|des|du|un|une|dans|et|nous|vers|sur|sous|avec|de|au|aux|en)\b/.test(n))continue;const pattern=new RegExp("\\b"+keyword+"\\b","g"),found=pattern.exec(n);if(found)best=Math.min(best,found.index)}
+   if(Number.isFinite(best))matches.push({object:o.id,at:best});
+  }
+  matches.sort((a,b)=>a.at-b.at);
+  const rest=/\b(rest|resting|sleep|sleeping|slumber|repose|repos|dormir|sommeil|dormons|endormis)\b/.test(n);
+  const startsRest=/^\s*(we\s+)?(rest|sleep|slumber|repose|repos|dormons)\b/.test(n)||/\b(march(?:ing)?\s+ceases|slumber\s+steals|cessons\s+de\s+marcher)\b/.test(n);
+  if(startsRest){summary.push("Pause probable : ligne ignorée.");continue}
+  if(rest&&matches.length)review.push("Une ligne liée au sommeil mentionne un objet : vérifie si c'est un piège.");
+  const found=[];for(const m of matches)if(!order.includes(m.object)){order.push(m.object);found.push(m.object)}
+  summary.push(found.length?found.map(o=>objects.find(x=>x.id===o).name).join(" → "):"Aucun nouvel objet");
+ }
+ return {order,review:[...new Set(review)],summary}
+}
+function obj(id){return objects.find(o=>o.id===id)}
+function bridgeReady(b){return b.order.length===7&&new Set(b.order).size===7&&b.order.every(o=>b.runes[o]?.trim())&&new Set(b.order.map(o=>normalize(b.runes[o].trim()))).size===7}
+function renderRunes(){
+ const wrap=id("runeMap");removeChildren(wrap);
+ for(const o of objects){
+  const row=el("div","helper-row"),label=el("label");label.append(el("b","",o.icon+" "+o.name),el("small","","Mots-clés : "+({moon:"lune / moon",sun:"soleil / sun",tree:"forêt / woods",fire:"feu / flame",gold:"or / gold",earth:"terre / soil",water:"eau / water"}[o.id])));const f=input(model.bridge.runes[o.id]||"","Décris la rune","Rune pour "+o.name,v=>{model.bridge.runes[o.id]=v;model.bridge.step=0;save();renderBridgeOrder()});row.append(label,f);wrap.append(row);
+ }
+}
+let suggestion=null;
+function renderPoem(){
+ const wrap=id("poemAnalysis");removeChildren(wrap);if(!suggestion)return;
+ const box=el("div","hint-box"+(suggestion.order.length!==7||suggestion.review.length?" warning-box":""));
+ box.append(el("b","",suggestion.order.length+" objet(s) identifié(s) sur 7"));
+ for(const [i,line] of suggestion.summary.entries())box.append(el("div","muted","Ligne "+(i+1)+" : "+line));
+ for(const note of suggestion.review)box.append(el("p","muted",note));
+ box.append(el("p","muted","Suggestion fondée sur les mots-clés. Relis et corrige l'ordre si nécessaire."));
+ const use=btn("secondary","Utiliser cette suggestion",()=>{model.bridge.order=suggestion.order.slice();model.bridge.step=0;model.bridge.mistakes=0;save();renderBridgeOrder()});use.disabled=!suggestion.order.length;box.append(use);wrap.append(box)
+}
+function renderBridgeOrder(){
+ const b=model.bridge,choices=id("bridgeOrderChoices");removeChildren(choices);
+ for(const o of objects){const k=btn("mini-btn",o.icon+" "+o.name,()=>{b.order.push(o.id);b.step=0;b.mistakes=0;save();renderBridgeOrder()});k.disabled=b.order.includes(o.id);choices.append(k)}
+ const list=id("bridgeOrder"),walk=id("bridgeWalk");removeChildren(list);removeChildren(walk);
+ b.order.forEach((value,i)=>{
+  const o=obj(value),rune=b.runes[value]?.trim()||"Rune non notée";
+  const row=el("div","helper-row");row.append(el("span","step-chip",i+1));const info=el("div","note-info");info.append(el("b","",o.name),el("small","",rune));row.append(info);
+  const swap=(delta)=>{[b.order[i],b.order[i+delta]]=[b.order[i+delta],b.order[i]];b.step=0;b.mistakes=0;save();renderBridgeOrder()};
+  const up=btn("mini-btn","↑",()=>swap(-1)),down=btn("mini-btn","↓",()=>swap(1));up.disabled=i===0;down.disabled=i===b.order.length-1;up.setAttribute("aria-label","Monter "+o.name);down.setAttribute("aria-label","Descendre "+o.name);
+  row.append(up,down,btn("mini-btn","×",()=>{b.order.splice(i,1);b.step=0;b.mistakes=0;save();renderBridgeOrder()}));list.append(row);
+  const w=el("div","helper-row step-row"+(i===b.step?" active":i<b.step?" done":""));w.append(el("span","step-chip",i<b.step?"✓":i+1),el("div","note-info",o.name),el("span","rune-view",rune));walk.append(w)
+ });
+ const ready=bridgeReady(b),done=ready&&b.step===7;
+ let message;
+ if(!ready){const values=b.order.map(o=>normalize((b.runes[o]||"").trim())).filter(Boolean);message=values.length!==new Set(values).size?"Deux objets ont le même nom de rune. Décris-les de façon distincte.":"Renseigne les sept objets, leur ordre et un nom distinct pour chaque rune."}
+ else if(b.mistakes>=3)message="Le pont a probablement été réinitialisé. Relis le poème et les associations avant de recommencer.";
+ else if(done)message="Les sept runes ont été franchies. Vérifie que le jeu t'autorise à atteindre le phare.";
+ else{const o=obj(b.order[b.step]);message="Rune "+(b.step+1)+" / 7 : "+b.runes[o.id]+" · "+o.name;}
+ toggleWarn("bridgeNext",message,!ready||b.mistakes>=3);id("bridgeAdvance").disabled=!ready||done||b.mistakes>=3;id("bridgePrev").disabled=b.step===0;id("bridgeMistake").disabled=!ready||done||b.mistakes>=3;
+ txt("bridgeError",b.mistakes>=3?"3 erreurs : la configuration peut avoir changé.":b.mistakes+" / 3 erreurs notées. Si tu as raté une dalle et que la rangée disparaît, cherche la même rune sur la rangée suivante.");
+}
+id("bridgePoem").value=model.bridge.poem;
+id("bridgePoem").addEventListener("input",()=>{model.bridge.poem=id("bridgePoem").value.slice(0,4000);suggestion=null;save();renderPoem()});
+id("parsePoem").onclick=()=>{suggestion=matchPoem(id("bridgePoem").value);renderPoem()};
+id("clearOrder").onclick=()=>{model.bridge.order=[];model.bridge.step=0;model.bridge.mistakes=0;save();renderBridgeOrder()};
+id("bridgePrev").onclick=()=>{model.bridge.step=Math.max(0,model.bridge.step-1);save();renderBridgeOrder()};
+id("bridgeAdvance").onclick=()=>{if(bridgeReady(model.bridge)&&model.bridge.step<7&&model.bridge.mistakes<3)model.bridge.step++;save();renderBridgeOrder()};
+id("bridgeMistake").onclick=()=>{if(model.bridge.mistakes<3)model.bridge.mistakes++;save();renderBridgeOrder()};
+id("bridgeReset").onclick=()=>{if(!confirm("Effacer les runes, le poème et l'ordre du pont pour une nouvelle configuration ?"))return;model.bridge=blank().bridge;suggestion=null;id("bridgePoem").value="";save();renderRunes();renderPoem();renderBridgeOrder()};
+
+function doorSolve(cells){
+ const figures=cells.map((v,i)=>v===1?i:-1).filter(i=>i>=0);
+ if(!figures.length)return {kind:"empty",best:[],distances:[]};
+ const distances=cells.map((v,i)=>v===0?Math.min(...figures.map(x=>Math.abs(i-x))):null);
+ const max=Math.max(...distances.filter(n=>n!==null));if(max===-Infinity)return {kind:"blocked",best:[],distances};
+ return {kind:"ok",best:distances.map((d,i)=>d===max?i:-1).filter(i=>i>=0),distances,max}
+}
+function renderDoors(){
+ const cells=model.doors.cells,r=doorSolve(cells),wrap=id("doorChoices");removeChildren(wrap);
+ cells.forEach((v,i)=>{const label=["Libre","Figure","Barrée"][v],b=btn("door-choice"+(v===1?" figure":v===2?" closed":r.best.includes(i)?" best":""),"",()=>{cells[i]=(v+1)%3;save();renderDoors()});
+ const g=el("span","door-glyph",v===1?"●":v===2?"×":"");b.append(el("strong","",String(i+1)),g,el("span","",label));b.setAttribute("aria-label","Porte "+(i+1)+" : "+label);wrap.append(b)});
+ const result=id("doorResult");result.replaceChildren();
+ if(r.kind==="empty")result.append(el("b","","Indique d'abord les portes prises par les silhouettes."));
+ else if(r.kind==="blocked")result.append(el("b","","Aucune porte libre : vérifie tes observations."));
+ else{const endpoints=r.best.filter(i=>i===0||i===6);const best=endpoints.length?endpoints:r.best;result.append(el("div","result-big","Porte"+(best.length>1?"s ":" ")+best.map(i=>i+1).join(" ou ")),el("p","muted","Distance minimale : "+r.max+". "+(r.best.length>1?"Autres choix à distance égale : "+r.best.map(i=>i+1).join(", "):"C'est le choix unique.")))}
+ const dist=id("doorDistances");removeChildren(dist);
+ r.distances.forEach((d,i)=>{if(d===null)return;const row=el("div","helper-row");row.append(el("b","","Porte "+(i+1)),el("span","note-info","Distance de la silhouette la plus proche"),el("span","pill",String(d)));dist.append(row)});
+ txt("doorRound","Salle "+model.doors.round+" · observe de nouveau les silhouettes après chaque porte.");id("doorNext").disabled=r.kind!=="ok";
+}
+id("doorClear").onclick=()=>{model.doors.cells=Array(7).fill(0);save();renderDoors()};
+id("doorNext").onclick=()=>{model.doors.round++;model.doors.cells=Array(7).fill(0);save();renderDoors()};
+id("doorReset").onclick=()=>{model.doors=blank().doors;save();renderDoors()};
+
+function renderNotes(){
+ const wrap=id("noteLocations");removeChildren(wrap);let zone="";
+ locations.forEach(([area,name,description,always],i)=>{if(area!==zone){wrap.append(el("h3","zone-heading",area));zone=area}
+ const r=el("div","helper-row"),num=el("span","step-chip",i+1),info=el("div","note-info");info.append(el("b","",name),el("small","",description),el("small","",always?"Signalé comme garanti par le guide":"Emplacement variable"));
+ const v=model.notes[i],action=btn("mini-btn note-action"+(v===1?" found":v===2?" absent":""),["À vérifier","✓ Trouvée","Absente"][v],()=>{model.notes[i]=(v+1)%3;save();renderNotes()});r.append(num,info,action);wrap.append(r)});
+ const n=model.notes.filter(v=>v===1).length;txt("notesCount",n+"/9");id("notesProgress").style.width=Math.min(100,n/9*100)+"%";txt("notesStatus",n>9?"Plus de neuf lieux cochés : vérifie ton total dans le menu du jeu.":n===9?"Neuf notes cochées : vérifie leur présence dans le menu, puis retourne au bunker pour l'étape Lunes.":(9-n)+" note"+(9-n===1?"":"s")+" restante"+(9-n===1?"":"s")+", selon tes coches.")
+}
+id("notesReset").onclick=()=>{if(confirm("Effacer les 17 états du carnet des notes ?")){model.notes=Array(17).fill(0);save();renderNotes()}};
+
+function digitDate(d){let n=Number(d);if(!/^\d{1,2}$/.test(String(d))||!validInt(n,1,31))return null;while(n>9)n=String(n).split("").reduce((a,c)=>a+Number(c),0);return n}
+function moonValues(m){return m.slots.map(s=>s.day!==""?digitDate(s.day):s.phase?digitDate(m.calendar[s.phase]||""):null)}
+function codeDisplay(target,values){const wrap=id(target);removeChildren(wrap);for(const v of values)wrap.append(el("span",v===null||v===0?"":"found",v===null||v===0?"—":String(v)));wrap.append(el("span","","#"))}
+function moonCode(m){const v=moonValues(m);return v.every(n=>n!==null)?v.join("")+"#":null}
+function renderMoonResult(){
+ const m=model.moon,values=moonValues(m),code=moonCode(m),missing=values.filter(n=>n===null).length;
+ codeDisplay("moonCode",values);const calendarDates=Object.values(m.calendar).filter(d=>digitDate(d)!==null).map(Number),dup=calendarDates.length!==new Set(calendarDates).size;
+ const message=dup?"Plusieurs phases ont été associées au même jour : vérifie le calendrier. ": "";
+ toggleWarn("moonResult",message+(code?"Code : "+code:"Il manque "+missing+" phase(s) ou date(s)."),dup||!code);
+ id("moonCopy").disabled=!code||dup;
+}
+function renderMoon(){
+ const wrap=id("moonCalendar");removeChildren(wrap);
+ for(const [key,icon,label] of phases){const row=el("div","helper-row"),labelNode=el("b","",label),f=input(model.moon.calendar[key]||"","Jour","Date pour "+label,v=>{model.moon.calendar[key]=v;save();renderMoonResult()},"numeric",2);row.append(el("span","phase-icon",icon),labelNode,f);wrap.append(row)}
+ const seq=id("moonSequence");removeChildren(seq);model.moon.slots.forEach((slot,i)=>{const row=el("div","helper-row moon-slot"),sel=makeSelect(slot.phase,[["","Phase ?"],...phases.map(([p,icon,name])=>[p,icon+" "+name])],"Phase "+(i+1),v=>{slot.phase=v;slot.day="";save();renderMoon()}),direct=input(slot.day,"Jour direct","Jour direct pour lune "+(i+1),v=>{slot.day=v;save();renderMoonResult()},"numeric",2);direct.style.maxWidth="91px";row.append(el("span","step-chip",i+1),sel,direct);seq.append(row)});
+ renderMoonResult()
+}
+id("moonReset").onclick=()=>{if(confirm("Effacer les associations et les six lunes ?")){model.moon=blank().moon;save();renderMoon()}};
+
+function permutation(arr){return arr.length===10&&arr.every(n=>validInt(n,1,10))&&new Set(arr).size===10}
+function duplicateValues(arr){return [...new Set(arr.filter((n,i)=>n&&arr.indexOf(n)!==i))]}
+function tenCode(numbers){return permutation(numbers)?numbers.join("")+"#":null}
+function treeValues(numbers,words){return Array.from({length:10},(_,i)=>{const at=words.indexOf(i+1);return at<0||!numbers[at]?null:numbers[at]})}
+function treeCode(numbers,words){return permutation(numbers)&&permutation(words)?treeValues(numbers,words).join("")+"#":null}
+function noteOptions(){return [[0,"Nombre / thème ?"],...themes.slice(1).map((theme,i)=>[i+1,(i+1)+" · "+theme])]}
+function wordOptions(){return [[0,"Mot en gras ?"],...spheres.map(([en,fr],i)=>[i+1,en+" · "+fr])]}
+function renderTenInputs(){
+ const wrap=id("tenInputs");removeChildren(wrap);
+ model.numbers.forEach((value,i)=>{const row=el("div","helper-row");row.append(el("b","","Note "+(i+1)),makeSelect(value,noteOptions(),"Thème de la note "+(i+1),v=>{model.numbers[i]=Number(v);save();renderCodes();renderTreeInputs()}));wrap.append(row)});
+}
+function renderTreeInputs(){
+ const wrap=id("treeInputs");removeChildren(wrap);
+ model.numbers.forEach((v,i)=>{const r=el("div","helper-row tree-row");r.append(el("b","","Note "+(i+1)),makeSelect(v,noteOptions(),"Numéro associé note "+(i+1),x=>{model.numbers[i]=Number(x);save();renderCodes();renderTenInputs()}),makeSelect(model.words[i],wordOptions(),"Mot en gras note "+(i+1),x=>{model.words[i]=Number(x);save();renderCodes()}));wrap.append(r)});
+}
+function renderCodes(){
+ const code=tenCode(model.numbers),dup=duplicateValues(model.numbers),partial=model.numbers.map(n=>n||null);
+ codeDisplay("tenCode",partial);toggleWarn("tenResult",dup.length?"Nombre(s) répété(s) : "+dup.join(", ")+". Chaque nombre doit apparaître une seule fois.":code?"Code : "+code:"Associe les "+model.numbers.filter(n=>!n).length+" page(s) restante(s).",!code);
+ id("tenCopy").disabled=!code;
+ const tree=treeCode(model.numbers,model.words),values=treeValues(model.numbers,model.words),wdup=duplicateValues(model.words);
+ const slots=id("treeSlots");removeChildren(slots);spheres.forEach(([en,fr],i)=>{const row=el("div","helper-row");row.append(el("span","step-chip",i+1),el("div","note-info",en+" · "+fr),el("span","pill",values[i]===null?"—":String(values[i])));slots.append(row)});
+ codeDisplay("treeCode",values);toggleWarn("treeResult",wdup.length?"Le même mot est attribué à plusieurs pages. Vérifie les mots en gras.":dup.length?"Des numéros sont répétés. Vérifie les thèmes des pages.":tree?"Code final : "+tree:"Il faut dix nombres différents et dix mots différents.",!tree);id("treeCopy").disabled=!tree
+}
+id("tenReset").onclick=()=>{if(confirm("Effacer les dix valeurs numériques ? Les mots en gras sont conservés.")){model.numbers=Array(10).fill(0);save();renderTenInputs();renderTreeInputs();renderCodes()}};
+id("treeReset").onclick=()=>{if(confirm("Effacer les mots en gras ? Les valeurs des dix notes sont conservées.")){model.words=Array(10).fill(0);save();renderTreeInputs();renderCodes()}};
+async function copy(value,status){if(!value)return;let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const area=el("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();try{ok=document.execCommand("copy")}catch{}area.remove()}txt(status,(ok?"Copié : ":"À recopier : ")+value)}
+id("moonCopy").onclick=()=>copy(moonCode(model.moon),"moonResult");id("tenCopy").onclick=()=>copy(tenCode(model.numbers),"tenResult");id("treeCopy").onclick=()=>copy(treeCode(model.numbers,model.words),"treeResult");
+
+function timeRemaining(timer,now=Date.now()){return Math.max(0,timer.duration-(timer.start===null?0:Math.max(0,Math.floor((now-timer.start)/1000))))}
+function renderTimer(){
+ const t=model.timer,left=timeRemaining(t);
+ txt("timerClock",Math.floor(left/60).toString().padStart(2,"0")+":"+String(left%60).padStart(2,"0"));
+ txt("timerStatus",t.start===null?"Prêt à démarrer":left===0?"Temps écoulé · vérifie le résultat dans le jeu":t.checks.every(Boolean)?"Les quatre étapes sont cochées · vérifie la fin du jeu":"Défi en cours");
+ id("timerStart").disabled=t.start!==null;id("timerDuration").disabled=t.start!==null;id("timerDuration").value=String(t.duration);id("timerClock").style.color=left<120&&t.start!==null?"#f6cb73":"var(--accent)";
+}
+function renderChecks(){
+ const wrap=id("speedChecks");removeChildren(wrap);speedy.forEach((name,i)=>{const lab=el("label"),c=el("input");c.type="checkbox";c.checked=model.timer.checks[i];c.addEventListener("change",()=>{model.timer.checks[i]=c.checked;save();renderTimer()});lab.append(c,el("span","",name));wrap.append(lab)})
+}
+id("timerDuration").addEventListener("change",()=>{if(model.timer.start===null){model.timer.duration=Number(id("timerDuration").value);save();renderTimer()}});
+id("timerStart").onclick=()=>{if(model.timer.start===null){model.timer.start=Date.now();save();renderTimer()}};
+id("timerReset").onclick=()=>{if(model.timer.start!==null&&!confirm("Réinitialiser le chronomètre et les coches du défi ?"))return;model.timer={...blank().timer,duration:model.timer.duration};save();renderChecks();renderTimer()};
+setInterval(renderTimer,1000);
+function refreshNav(){
+ const count=stages.filter(([key])=>model.done[key]).length;txt("journeyProgressText",count+"/9 étapes validées");id("journeyProgressBar").style.width=(count/9*100)+"%";
+ for(const [key,cap] of stages){txt("done"+cap,model.done[key]?"✓":"");}
+ const idx=stages.findIndex(x=>x[0]===currentTab);id("stageDone").classList.toggle("completed",!!model.done[currentTab]);txt("stageDone",model.done[currentTab]?"✓ Étape validée":"Valider dans le jeu");id("stageNext").disabled=idx===stages.length-1;txt("stageNext",idx===stages.length-1?"Dernière étape":stages[idx+1][3]+" →");
+}
+function navigate(key){
+ if(!stages.some(x=>x[0]===key))key="boards";currentTab=key;
+ for(const [name,cap] of stages){const on=key===name;id(name+"View").classList.toggle("hidden",!on);const b=id("tab"+cap);b.classList.toggle("selected",on);b.setAttribute("aria-selected",String(on))}
+ if(key!=="boards"&&typeof stopAuto==="function")stopAuto();
+ try{localStorage.setItem("tenebrae-active-tab",key)}catch{}refreshNav()
+}
+for(const [key,cap] of stages)id("tab"+cap).addEventListener("click",()=>navigate(key));
+id("stageDone").onclick=()=>{model.done[currentTab]=!model.done[currentTab];save();refreshNav()};
+id("stageNext").onclick=()=>{const idx=stages.findIndex(s=>s[0]===currentTab);if(idx<stages.length-1){navigate(stages[idx+1][0]);id("journeyTabs").scrollIntoView({behavior:"smooth",block:"start"})}};
+renderRunes();renderPoem();renderBridgeOrder();renderDoors();renderNotes();renderMoon();renderTenInputs();renderTreeInputs();renderCodes();renderChecks();renderTimer();save();navigate(currentTab);
 })();
 
 </script>
