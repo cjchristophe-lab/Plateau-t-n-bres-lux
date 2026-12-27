@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11181f">
+<title>Tenebrae Lux — Solveur 4×4</title>
+<style>
+:root{color-scheme:dark;--bg:#11181f;--panel:#19232c;--panel2:#202d37;--line:#34444f;--ink:#f4f3ec;--sub:#aab8c2;--accent:#d9f36a;--amber:#f6cb73;--blue:#8dc5e9;--radius:20px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#263845 0,transparent 36%),var(--bg);color:var(--ink)}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.42;cursor:default}main{max-width:1000px;margin:auto;padding:28px 20px max(35px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 26px}.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border:1px solid #536443;border-radius:12px;display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:4px;place-content:center;background:#29353a}.mark i{border-radius:1px;background:var(--accent)}.mark i:nth-child(2){opacity:.3}.mark i:nth-child(3){opacity:.55}.eyebrow{font-size:11px;letter-spacing:1.9px;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 3px}h1{font-size:clamp(23px,4vw,36px);margin:0;letter-spacing:-1.3px;line-height:1.12}header .offline{font-size:12px;color:var(--sub);white-space:nowrap;display:flex;gap:6px;align-items:center}.dot{display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px;box-shadow:0 8px 26px #0001}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}h2{font-size:19px;letter-spacing:-.4px;margin:0}p{line-height:1.5}.muted{color:var(--sub);font-size:13px;margin:6px 0 0}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:20px}.tool{min-width:0;background:#141e25;border:1px solid var(--line);border-radius:12px;padding:8px 3px 9px;display:grid;place-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--sub)}.tool.active{border-color:var(--accent);background:#2c3b32;color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}.piece{display:block;width:60%;height:62%;position:relative;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}.tool .piece{width:34px;height:32px}.piece.tower{background:linear-gradient(90deg,#9bb4c9 0%,#e0e9f0 45%,#8399ad 100%);clip-path:polygon(35% 4%,65% 4%,65% 32%,81% 32%,81% 60%,98% 60%,98% 94%,2% 94%,2% 60%,19% 60%,19% 32%,35% 32%)}.piece.tower:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 27%,#243a4b80 28%,transparent 34%,transparent 56%,#243a4b80 57%,transparent 64%)}.piece.flat{height:40%;background:linear-gradient(140deg,#d9af66,#976b38);border:1px solid #e8c285;border-radius:6px;box-shadow:inset 0 -7px #0002}.piece.flat:after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#745128;left:41%;top:30%}.tool .piece.flat{height:20px;margin:6px 0}.piece.pyramid{clip-path:polygon(50% 2%,98% 95%,2% 95%);background:linear-gradient(90deg,#e1f4a8 50%,#91ad53 50%)}.piece.pyramid:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0002,transparent 55%)}.eraser{display:grid;place-items:center;width:34px;height:32px;font-size:25px;font-weight:300;color:#8296a3}
+.board-area{max-width:430px;margin:auto}.columns{display:grid;grid-template-columns:repeat(4,1fr);margin-left:24px;padding-bottom:7px;gap:6px;text-align:center;font-size:11px;color:var(--sub);font-weight:800;letter-spacing:1px}.boardrow{display:flex;gap:6px}.rowlabels{display:grid;width:18px;grid-template-rows:repeat(4,1fr);gap:6px;align-items:center;text-align:center;color:var(--sub);font-size:11px;font-weight:800}.board{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;aspect-ratio:1;position:relative}.cell{position:relative;border:1px solid #465763;border-radius:9px;aspect-ratio:1;display:grid;place-items:center;padding:0;background:#27343f;transition:background .15s,border .15s;min-width:0;overflow:hidden}.cell:nth-child(8n+2),.cell:nth-child(8n+4),.cell:nth-child(8n+5),.cell:nth-child(8n+7){background:#222e38}.cell:hover:not(:disabled){border-color:var(--blue)}.cell.empty::before{content:"";width:3px;height:3px;border-radius:50%;background:#50616e}.cell:disabled{opacity:1}.cell.source{background:#465332;border:2px solid var(--accent);box-shadow:0 0 0 2px #d9f36233}.cell.target{border:2px dashed var(--accent);background:#36443a}.cell.removed{animation:drop .48s ease both}@keyframes drop{from{box-shadow:inset 0 0 0 3px #f6cb73;background:#624c2e}to{box-shadow:none}}.move-arrow{display:flex;align-items:center;position:absolute;z-index:5;height:4px;transform-origin:0 50%;background:var(--accent);box-shadow:0 0 8px #111;border-radius:5px;pointer-events:none}.move-arrow:after{content:"";position:absolute;right:-1px;border:7px solid transparent;border-left:11px solid var(--accent);border-right:0}
+.board-caption{display:flex;justify-content:space-between;gap:8px;color:var(--sub);font-size:12px;margin:12px 0 17px}.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}.secondary,.primary,.nav{border:1px solid var(--line);border-radius:11px;background:#23313b;color:var(--ink);min-height:43px;padding:10px 12px;font-size:13px;font-weight:700}.secondary:hover,.nav:hover:not(:disabled){background:#30414d}.primary{background:var(--accent);color:#182013;border-color:var(--accent);width:100%;font-size:15px;min-height:49px}.primary:hover{background:#e8ff99}.primary:active,.secondary:active{transform:translateY(1px)}.status{font-size:13px;line-height:1.5;margin:12px 0 0;color:var(--sub)}.status.error{color:#ffb5a5}.solve-panel{min-height:385px}.empty-state{min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub);padding:22px 10px}.empty-state .symbol{border:1px dashed #647787;background:#23313b;color:var(--blue);border-radius:22px;width:62px;height:62px;display:grid;place-items:center;font-size:31px;margin-bottom:14px}.empty-state h3{color:var(--ink);font-size:17px;margin:0 0 6px}.empty-state p{font-size:13px;max-width:260px;margin:0}.rules{border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:13px}.rules summary{font-weight:700;color:var(--ink);cursor:pointer}.rules ul{padding-left:19px;line-height:1.65;margin-bottom:0}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{display:inline-flex;font-size:11px;font-weight:750;padding:6px 10px;border-radius:80px;color:var(--accent);background:#344532;white-space:nowrap}.progress{height:5px;background:#2c3c47;border-radius:20px;overflow:hidden;margin-bottom:18px}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .2s}.instruction{background:#222f39;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:10px;display:flex;align-items:center;gap:14px}.instruction .dir{width:52px;height:52px;display:grid;place-items:center;background:var(--accent);color:#162111;font-size:34px;border-radius:12px;flex-shrink:0}.instruction .small{color:var(--sub);font-size:12px;margin-bottom:3px}.instruction strong{font-size:20px;letter-spacing:-.5px}.instruction p{margin:3px 0 0;font-size:12px;color:var(--sub)}.navigation{display:grid;grid-template-columns:1fr 1.7fr;gap:8px;margin-bottom:13px}.navigation .primary{min-height:42px;font-size:13px}.player-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.moves{max-height:300px;overflow:auto;display:grid;gap:5px;overscroll-behavior:contain}.move{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#1a252d;border:1px solid transparent;border-radius:9px;padding:8px 9px;font-size:13px;color:var(--sub)}.move.current{border-color:#697a45;background:#2d3b31;color:var(--ink)}.move.done{opacity:.7}.move .number{width:24px;flex-shrink:0;font-size:11px;text-align:center;color:var(--sub)}.move .direction{margin-left:auto;font-size:16px;font-weight:750}.move b{color:var(--ink);font-weight:700}.hidden{display:none!important}.spinner{width:32px;height:32px;border:3px solid #42535d;border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}@keyframes spin{to{transform:rotate(360deg)}}footer{color:#8b9ca8;font-size:11px;text-align:center;margin:20px 0 0;line-height:1.5}footer a{color:var(--sub)}@media(max-width:720px){main{padding:18px 12px max(22px,env(safe-area-inset-bottom))}header{margin-bottom:18px}.offline{display:none!important}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:15px;border-radius:17px}.palette{margin-bottom:15px}.board-area{max-width:380px}.solve-panel{min-height:0}.empty-state{min-height:180px;padding:20px 5px}.moves{max-height:250px}.toolbar .secondary{font-size:12px;padding:9px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><p class="eyebrow">Assistant de puzzle GTA VI</p><h1>Tenebrae Lux <span style="color:var(--sub);font-weight:400">· Solveur</span></h1></div></div><span class="offline"><i class="dot"></i> 100 % hors ligne</span></header>
+<div class="layout">
+<section class="panel" aria-labelledby="boardtitle">
+<div class="panel-head"><div><h2 id="boardtitle">Ton plateau</h2><p class="muted" id="boardhelp">Choisis une pièce, puis touche les cases.</p></div><span class="pill" id="mode">Édition</span></div>
+<div class="palette" id="palette" aria-label="Choisir le type de pièce">
+<button class="tool active" data-type="3" aria-pressed="true"><span class="piece pyramid"></span>Pyramide</button>
+<button class="tool" data-type="1" aria-pressed="false"><span class="piece tower"></span>Tour</button>
+<button class="tool" data-type="2" aria-pressed="false"><span class="piece flat"></span>Plat</button>
+<button class="tool" data-type="0" aria-pressed="false"><span class="eraser">×</span>Effacer</button>
+</div>
+<div class="board-area"><div class="columns" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="boardrow"><div class="rowlabels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div><div class="board" id="board" aria-label="Plateau quatre colonnes par quatre lignes"></div></div></div>
+<div class="board-caption"><span id="counts"></span><span id="saveLabel">Sauvegarde locale</span></div>
+<div id="editorActions"><div class="toolbar"><button class="secondary" id="undo">↶ Annuler</button><button class="secondary" id="clear">Vider</button><button class="secondary" id="example">Mon exemple</button></div><button class="primary" id="solve">Calculer la solution →</button></div>
+<div id="playbackActions" class="hidden"><button class="secondary" id="edit" style="width:100%">↶ Modifier le plateau de départ</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel solve-panel" id="solutionPanel" aria-labelledby="solutiontitle">
+<div class="panel-head"><div><h2 id="solutiontitle">Solution</h2><p class="muted">Les déplacements à reproduire dans GTA VI.</p></div></div>
+<div id="idle" class="empty-state"><div class="symbol" aria-hidden="true">↗</div><h3>Prêt à calculer</h3><p>Reproduis ton plateau puis lance la recherche. La solution la plus courte sera affichée ici si elle est trouvée.</p></div>
+<div id="loading" class="empty-state hidden"><div class="spinner"></div><h3>Recherche en cours</h3><p id="searchProgress">Analyse des déplacements possibles…</p><button class="secondary" id="cancel" style="margin-top:16px">Arrêter la recherche</button></div>
+<div id="noresult" class="empty-state hidden"><div class="symbol" aria-hidden="true">!</div><h3 id="noTitle"></h3><p id="noText"></p></div>
+<div id="result" class="hidden">
+<div class="result-head"><strong id="stepLabel"></strong><span class="pill" id="totalLabel"></span></div>
+<div class="progress"><i id="progressBar" style="width:0%"></i></div>
+<div class="instruction" aria-live="polite"><div class="dir" id="dir"></div><div><div class="small" id="pieceLabel"></div><strong id="moveLabel"></strong><p id="moveDetails"></p></div></div>
+<div class="navigation"><button class="nav" id="prev">← Précédent</button><button class="primary" id="next">Coup effectué →</button></div>
+<div class="player-tools"><button class="secondary" id="restart">↶ Rejouer</button><button class="secondary" id="autoplay">▶ Lecture auto</button></div>
+<div class="moves" id="moveList" aria-label="Liste des déplacements"></div>
+</div>
+<details class="rules"><summary>Comment fonctionne le solveur ?</summary><ul><li>Les tours et pyramides glissent jusqu’au bord ou juste avant une autre pièce.</li><li>Les plats restent fixes. Une pyramide qui s’arrête à côté d’un plat l’élimine.</li><li>Une tour et une pyramide adjacentes s’éliminent mutuellement lors de l’arrêt d’une des deux.</li><li>Seules les quatre directions orthogonales comptent, pas les diagonales.</li><li>Le calcul explore les états par nombre de coups. Au-delà de la limite de sécurité, il signale qu’il n’a pas pu conclure.</li></ul></details>
+</section>
+</div>
+<footer>Outil compagnon indépendant, non officiel. Aucun compte, aucune connexion requise. <a href="https://tenebraelux.org/sliding-puzzles/" target="_blank" rel="noopener noreferrer">Règles de référence</a>.</footer>
+</main>
+<script>
+"use strict";
+// 0 = empty, 1 = tower, 2 = flat, 3 = pyramid.
+// 16 cells at 2 bits each. Encode as unsigned 32-bit integers.
+const EXAMPLE=[1,2,1,1,0,2,1,0,0,2,0,3,0,2,0,3];
+const NAMES=["Vide","Tour","Plat","Pyramide"], DIRS=["Haut","Droite","Bas","Gauche"], ARROWS=["↑","→","↓","←"];
+const STORE="tenebrae-solveur-layout-v1";
+const $=id=>document.getElementById(id);
+function encode(cells){let s=0;for(let i=0;i<16;i++)s|=cells[i]<<(i*2);return s>>>0}
+function decode(s){return Array.from({length:16},(_,i)=>(s>>>(i*2))&3)}
+function coord(i){return "ABCD"[i%4]+(Math.floor(i/4)+1)}
+// Self-contained algorithm, runs in a worker to keep touch/UI responsive.
+async function search(initial,send,limit=1200000,shouldStop=()=>false){
+ const neighbors=Array.from({length:16},(_,i)=>[i>=4?i-4:-1,i%4<3?i+1:-1,i<12?i+4:-1,i%4?i-1:-1]);
+ const get=(s,i)=>(s>>>(i*2))&3;
+ const write=(s,i,v)=>((s&~(3<<(i*2)))|(v<<(i*2)))>>>0;
+ const transition=(s,i,d)=>{
+  const p=get(s,i);if(p!==1&&p!==3)return null;
+  let j=i,k;while((k=neighbors[j][d])!==-1&&get(s,k)===0)j=k;
+  if(j===i)return null;
+  let t=write(write(s,i,0),j,p),destroySelf=false;
+  // All orthogonal neighbors at the stopping point react simultaneously.
+  for(const n of neighbors[j]){
+   if(n<0)continue;const q=get(t,n);
+   if(p===3&&q===2)t=write(t,n,0);
+   else if((p===3&&q===1)||(p===1&&q===3)){t=write(t,n,0);destroySelf=true}
+  }
+  if(destroySelf)t=write(t,j,0);
+  return [t,j];
+ };
+ const seen=new Map([[initial,0]]),states=[initial],parents=[-1],codes=[0];let head=0,last=0;
+ const finish=(idx)=>{const path=[];while(parents[idx]>=0){const code=codes[idx];path.push({from:code&15,to:(code>>4)&15,dir:(code>>8)&3,after:states[idx]});idx=parents[idx]}path.reverse();return path};
+ if(initial===0){send({type:"success",path:[],visited:1});return}
+ while(head<states.length){
+  if(shouldStop())return;
+  const s=states[head];
+  for(let i=0;i<16;i++){
+   const p=get(s,i);if(p!==1&&p!==3)continue;
+   for(let d=0;d<4;d++){
+    const result=transition(s,i,d);if(!result)continue;
+    const [t,j]=result;if(seen.has(t))continue;
+    const idx=states.length;states.push(t);parents.push(head);codes.push(i|(j<<4)|(d<<8));seen.set(t,idx);
+    if(t===0){send({type:"success",path:finish(idx),visited:states.length});return}
+    if(states.length>=limit){send({type:"limit",visited:states.length});return}
+   }
+  }
+  head++;
+  if(head-last>=2500){last=head;send({type:"progress",visited:states.length,done:head});await new Promise(r=>setTimeout(r,0))}
+ }
+ send({type:"unsolved",visited:states.length});
+}
+let cells=EXAMPLE.slice(),history=[],selected=3,worker=null,token=0,mode="edit",path=[],step=0,initial=0,auto=null,previousBoard=null;
+try{const saved=JSON.parse(localStorage.getItem(STORE));if(Array.isArray(saved)&&saved.length===16&&saved.every(x=>Number.isInteger(x)&&x>=0&&x<=3))cells=saved}catch{}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(cells));$("saveLabel").textContent="Sauvegarde locale"}catch{$("saveLabel").textContent="Sauvegarde indisponible"}}
+function choose(type){selected=type;document.querySelectorAll(".tool").forEach(b=>{const on=Number(b.dataset.type)===type;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)})}
+function stateAt(s){return s===0?initial:path[s-1].after}
+function draw(){
+ const board=$("board");board.replaceChildren();const arr=mode==="play"?decode(stateAt(step)):cells;
+ const current=mode==="play"&&step<path.length?path[step]:null;
+ arr.forEach((v,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="cell"+(v===0?" empty":"");b.setAttribute("aria-label",coord(i)+" : "+NAMES[v]);b.title=coord(i)+" : "+NAMES[v];b.disabled=mode!=="edit";
+  if(current&&i===current.from)b.classList.add("source");if(current&&i===current.to)b.classList.add("target");
+  if(previousBoard&&previousBoard[i]!==0&&arr[i]===0&&(!path[step-1]||path[step-1].from!==i))b.classList.add("removed");
+  if(v!==0){const piece=document.createElement("span");piece.className="piece "+["","tower","flat","pyramid"][v];b.append(piece)}
+  b.addEventListener("click",()=>{if(mode!=="edit")return;const next=selected===v?0:selected;if(next!==v){history.push(cells.slice());cells[i]=next;changed()}});
+  board.append(b);
+ });
+ previousBoard=null;
+ if(current){
+  const x1=(current.from%4+.5)*25,y1=(Math.floor(current.from/4)+.5)*25,x2=(current.to%4+.5)*25,y2=(Math.floor(current.to/4)+.5)*25;
+  const dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI,offset=8;
+  const line=document.createElement("div");line.className="move-arrow";line.style.left=(x1+dx/dist*offset)+"%";line.style.top=(y1+dy/dist*offset)+"%";line.style.width=(dist-offset*1.6)+"%";line.style.transform="translateY(-50%) rotate("+angle+"deg)";board.append(line);
+ }
+ const n=[0,0,0,0];arr.forEach(v=>n[v]++);$("counts").textContent=n[3]+" pyramide"+(n[3]===1?"":"s")+" · "+n[1]+" tour"+(n[1]===1?"":"s")+" · "+n[2]+" plat"+(n[2]===1?"":"s");
+ $("undo").disabled=history.length===0||mode!=="edit";
+ $("solve").disabled=mode!=="edit"||!cells.some(Boolean);
+}
+function display(which){for(const id of ["idle","loading","noresult","result"])$(id).classList.toggle("hidden",id!==which)}
+function setStatus(s="",error=false){$("status").textContent=s;$("status").classList.toggle("error",error)}
+function changed(){save();setStatus();display("idle");draw()}
+function replaceBoard(next){if(mode!=="edit")return;history.push(cells.slice());cells=next.slice();changed()}
+function setMode(m){
+ mode=m;$("mode").textContent=m==="play"?"Lecture":m==="search"?"Calcul":"Édition";
+ $("boardhelp").textContent=m==="play"?"Reproduis le déplacement indiqué.":m==="search"?"Le solveur analyse ton plateau…":"Choisis une pièce, puis touche les cases.";
+ $("palette").classList.toggle("hidden",m==="play");
+ $("palette").querySelectorAll("button").forEach(b=>b.disabled=m!=="edit");
+ $("editorActions").classList.toggle("hidden",m==="play");
+ $("playbackActions").classList.toggle("hidden",m!=="play");
+ $("clear").disabled=$("example").disabled=m!=="edit";draw();
+}
+function stopAuto(){if(auto){clearInterval(auto);auto=null}$("autoplay").textContent="▶ Lecture auto"}
+function stopSearch(){token++;if(worker){worker.terminate();worker=null}}
+function showNo(title,body){$("noTitle").textContent=title;$("noText").textContent=body;display("noresult")}
+function start(){
+ if(mode!=="edit"||!cells.some(Boolean))return;
+ stopSearch();stopAuto();setStatus();initial=encode(cells);setMode("search");display("loading");$("searchProgress").textContent="Analyse des déplacements possibles…";
+ const job=++token;
+ function receive(msg){
+  if(job!==token)return;
+  if(msg.type==="progress"){$("searchProgress").textContent=msg.visited.toLocaleString("fr-FR")+" configurations découvertes…";return}
+  if(worker){worker.terminate();worker=null}
+  if(msg.type==="success"){path=msg.path;step=0;setMode("play");setStatus("Solution calculée : "+path.length+" coup"+(path.length===1?"":"s")+" au minimum.");display("result");drawStep();return}
+  setMode("edit");
+  if(msg.type==="limit"){showNo("Recherche interrompue","La limite de "+msg.visited.toLocaleString("fr-FR")+" états est atteinte. Cela ne signifie pas que le plateau est impossible. Vérifie sa disposition.");setStatus("Limite de calcul atteinte.",true)}
+  else if(msg.type==="unsolved"){showNo("Aucune solution trouvée","Toutes les configurations accessibles ont été explorées. Vérifie les pièces et essaie de réinitialiser le puzzle dans le jeu.");setStatus("Plateau insoluble selon les règles utilisées.",true)}
+  else{showNo("Erreur de calcul","Réessaie le calcul après avoir vérifié ton plateau.");setStatus("Le calcul n’a pas abouti.",true)}
+ }
+ let fallbackStarted=false;
+ function fallback(){if(job!==token||fallbackStarted)return;fallbackStarted=true;if(worker){worker.terminate();worker=null}search(initial,receive,150000,()=>job!==token).catch(()=>receive({type:"error"}))}
+ try{
+  const source="const search="+search.toString()+"; self.onmessage=e=>search(e.data,m=>self.postMessage(m)).catch(()=>self.postMessage({type:'error'}));";
+  const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+  worker=new Worker(url);URL.revokeObjectURL(url);
+  worker.onmessage=e=>receive(e.data);worker.onerror=e=>{e.preventDefault();fallback()};worker.postMessage(initial);
+ }catch{fallback()}
+}
+function drawStep(){
+ draw();const done=step===path.length;$("stepLabel").textContent=done?"Plateau terminé !":"Coup "+(step+1)+" / "+path.length;
+ $("totalLabel").textContent=path.length+" coups";$("progressBar").style.width=(path.length?step/path.length*100:100)+"%";
+ if(done){$("boardhelp").textContent="Toutes les pièces sont éliminées."; $("dir").textContent="✓";$("pieceLabel").textContent="Toutes les pièces éliminées";$("moveLabel").textContent="Terminé !";$("moveDetails").textContent="Le plateau doit maintenant être vide."}
+ else{const m=path[step],p=(stateAt(step)>>>(m.from*2))&3;$("boardhelp").textContent="Coup "+(step+1)+" : "+NAMES[p]+" "+coord(m.from)+" · "+ARROWS[m.dir]+" "+DIRS[m.dir];$("dir").textContent=ARROWS[m.dir];$("pieceLabel").textContent=NAMES[p]+" · "+coord(m.from);$("moveLabel").textContent=DIRS[m.dir];$("moveDetails").textContent="Glisser de "+coord(m.from)+" vers "+coord(m.to)+". Les pièces touchées réagissent à l’arrêt."}
+ $("prev").disabled=step===0;$("next").textContent=done?"Terminé ✓":"Coup effectué →";$("next").disabled=done;$("autoplay").disabled=done;
+ const list=$("moveList");list.replaceChildren();path.forEach((m,i)=>{
+  const button=document.createElement("button");button.className="move"+(i===step?" current":i<step?" done":"");button.type="button";button.setAttribute("aria-label","Coup "+(i+1)+", "+coord(m.from)+" "+DIRS[m.dir]);
+  const pn=(stateAt(i)>>>(m.from*2))&3;button.innerHTML='<span class="number">'+(i<step?"✓":i+1)+'</span><span><b>'+NAMES[pn]+' '+coord(m.from)+'</b> → '+coord(m.to)+'</span><span class="direction">'+ARROWS[m.dir]+'</span>';button.addEventListener("click",()=>{stopAuto();go(i)});list.append(button)
+ });
+ if(done)stopAuto();
+}
+function go(s){if(mode!=="play")return;s=Math.max(0,Math.min(path.length,s));if(s===step+1)previousBoard=decode(stateAt(step));step=s;drawStep()}
+document.querySelectorAll(".tool").forEach(b=>b.addEventListener("click",()=>choose(Number(b.dataset.type))));
+$("undo").onclick=()=>{if(mode==="edit"&&history.length){cells=history.pop();changed()}};
+$("clear").onclick=()=>replaceBoard(Array(16).fill(0));
+$("example").onclick=()=>replaceBoard(EXAMPLE);
+$("solve").onclick=start;
+$("cancel").onclick=()=>{stopSearch();setMode("edit");setStatus("Recherche arrêtée.");display("idle")};
+$("edit").onclick=()=>{stopAuto();setMode("edit");display("idle");setStatus("Modifie la configuration de départ.")};
+$("prev").onclick=()=>{stopAuto();go(step-1)};
+$("next").onclick=()=>{stopAuto();go(step+1)};
+$("restart").onclick=()=>{stopAuto();go(0)};
+$("autoplay").onclick=()=>{if(auto){stopAuto();return}if(step<path.length){$("autoplay").textContent="Ⅱ Pause";auto=setInterval(()=>go(step+1),1400)}};
+window.addEventListener("pagehide",()=>{stopSearch();stopAuto()});
+choose(selected);draw();save();
+</script>
+</body></html>
